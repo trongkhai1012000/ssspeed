@@ -108,6 +108,10 @@ html.js .rv.in{opacity:1;transform:none}
 }
 /* Nhãn "Mới" cho tính năng bản này */
 .new-tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--cta);color:var(--cta-ink);vertical-align:middle;margin-left:8px;letter-spacing:0}
+/* Black Friday */
+.bf-old{color:var(--muted);font-size:.6em;font-weight:600;margin-right:6px}
+.bf-banner{background:#E8862E;color:#0b0b0c;text-align:center;padding:10px 16px;font-size:15px;font-weight:700}
+.bf-banner a{color:#0b0b0c;text-decoration:underline;margin-left:10px}
 /* Tiêu đề nổi bật + icon */
 .hero h1 .hl{position:relative;overflow:hidden;isolation:isolate}
 .hero h1 .hl::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);animation:lp-shine 3.6s ease-in-out 1.2s infinite;pointer-events:none}
@@ -282,6 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="btn btn-cta" href="#dung-thu">Dùng thử miễn phí</a>
   </div>
 </header>
+<div class="bf-banner">🔥 Black Friday: giảm 15% mọi gói SSspeed đến hết 31/12/2026 <a href="khuyen-mai/">Xem ưu đãi</a></div>
 
 <main id="top">
 
@@ -655,7 +660,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="kicker">Bảng giá</div>
     <h2 id="gia-h" style="margin-top:10px">Chọn độ dài phù hợp với dự án.</h2>
-    <p class="lede">Giá áp dụng đến hết 31/12/2026. Mọi gói đều dùng đủ tính năng, không giới hạn số lệnh.</p>
+    <p class="lede">Ưu đãi Black Friday: giảm 15% mọi gói. Mọi gói đều dùng đủ tính năng, không giới hạn số lệnh.</p>
     <div class="plans">
       <article class="plan">
         <div class="per">Dùng thử</div>
@@ -665,25 +670,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </article>
       <article class="plan">
         <div class="per">1 tháng</div>
-        <div class="price">49.000 đ<small> / tháng</small></div>
+        <div class="price"><s class="bf-old">49.000 đ</s> 41.650 đ<small> / tháng</small></div>
         <p class="per">Phù hợp khi thử một dự án cụ thể.</p>
         <a class="btn btn-line" href="#kich-hoat">Chọn gói</a>
       </article>
       <article class="plan best">
         <span class="tag">TIẾT KIỆM NHẤT</span>
         <div class="per">12 tháng</div>
-        <div class="price">449.000 đ</div>
-        <p class="save">▼ Tiết kiệm 139.000 đ so với 12 tháng lẻ</p>
+        <div class="price"><s class="bf-old">449.000 đ</s> 381.650 đ</div>
+        <p class="save">▼ Tiết kiệm 206.350 đ so với mua 12 tháng lẻ</p>
         <a class="btn btn-cta" href="#kich-hoat">Chọn gói 12 tháng</a>
       </article>
       <article class="plan">
         <div class="per">Vĩnh viễn</div>
-        <div class="price">990.000 đ</div>
+        <div class="price"><s class="bf-old">990.000 đ</s> 841.500 đ</div>
         <p class="per">Mua một lần, không giới hạn thời gian.</p>
         <a class="btn btn-line" href="#kich-hoat">Chọn gói vĩnh viễn</a>
       </article>
     </div>
-    <p class="note">Gói 6 tháng: 249.000 đ, <span class="save-chip">▼ tiết kiệm 45.000 đ</span>. Mỗi tài khoản dùng trên một máy tại một thời điểm.</p>
+    <p class="note">Gói 6 tháng: <s class="bf-old">249.000 đ</s> 211.650 đ sau ưu đãi. Mỗi tài khoản dùng trên một máy tại một thời điểm.</p>
   </div>
 </section>
 
