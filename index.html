@@ -462,6 +462,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
+<style id="h2-emphasis">
+h2{font-size:clamp(36px,5.8vw,66px);letter-spacing:-.032em;font-weight:900;background:linear-gradient(100deg,#2DD4BF 0%,#A3E635 40%,#FACC15 70%,#F97316 100%);-webkit-background-clip:text;background-clip:text}
+h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(90deg,#2DD4BF,#FACC15,#F97316);box-shadow:0 6px 18px -4px rgba(249,115,22,.55);margin-top:18px}
+</style>
+
 <section id="tinh-nang" aria-labelledby="tn">
   <div class="wrap">
     <div class="kicker">Tính năng</div>
@@ -614,7 +619,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <style id="acct-ui">
 .kh-account{margin-top:26px;max-width:520px}
-.kh-login{display:grid;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.kh-login{display:grid;gap:10px;padding:20px 22px;border:1.5px solid #156B73;border-radius:18px;background:linear-gradient(160deg,rgba(21,107,115,.16),rgba(21,107,115,.03) 60%),var(--surface);box-shadow:0 18px 40px -26px rgba(21,107,115,.7);position:relative}
+.kh-login::before{content:"";position:absolute;left:22px;right:22px;top:-1.5px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#156B73,#E8862E)}
+.kh-login .gsi-btn iframe{background:transparent!important}
 .kh-note{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
 .kh-who{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);align-items:center}
 .kh-who .vq-who{min-width:0;flex:1 1 180px}
@@ -633,7 +640,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="steps">
         <div class="step"><i>1</i><div><b>Cài SSspeed</b><span>Chạy bộ cài, tool tự nhận các phiên bản Revit có trên máy.</span></div></div>
         <div class="step"><i>2</i><div><b>Đăng nhập Gmail</b><span>Lần đầu được dùng thử 30 ngày, không cần thẻ.</span></div></div>
-        <div class="step"><i>3</i><div><b>Chọn gói</b><span>Chuyển khoản đúng nội dung, gửi yêu cầu, tác giả kích hoạt gói cho email của bạn.</span></div></div>
+        <div class="step"><i>3</i><div><b>Chọn gói</b><span>Chuyển khoản đúng nội dung, rồi nhắn Zalo kèm Gmail để tác giả kích hoạt gói.</span></div></div>
       </div>
       <div id="kh-account" class="kh-account" aria-live="polite"></div>
     </div>
@@ -648,15 +655,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #gia .pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 #gia .pr-head p.lede{max-width:50ch;margin:0}
 #gia .pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin-top:34px;align-items:stretch}
-#gia .pr-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;padding:0 0 20px;background:var(--surface);border:1px solid var(--line);isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+#gia .pr-card{position:relative;display:flex;flex-direction:column;overflow:visible;border-radius:22px;padding:0 0 20px;background:var(--surface);border:1px solid var(--line);isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
 #gia .pr-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(19,35,42,.55)}
+#gia .pr-card{border:2px solid color-mix(in srgb,var(--c2) 85%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 25%,transparent),0 18px 40px -26px color-mix(in srgb,var(--c2) 60%,transparent)}
+#gia .pr-card:hover{border-color:var(--c2);box-shadow:0 0 0 1px var(--c2),0 26px 50px -22px color-mix(in srgb,var(--c2) 80%,transparent)}
+#gia .pr-card.tone-12{border:2px solid var(--c2)}
 #gia .pr-band{position:relative;padding:20px 20px 74px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));overflow:hidden}
 #gia .pr-band::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
 #gia .pr-name{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
 #gia .pr-price{margin-top:10px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 #gia .pr-price small{font-size:14px;font-weight:600;opacity:.9;letter-spacing:0;margin-left:4px}
 #gia .pr-per{margin-top:8px;font-size:13px;opacity:.92;min-height:19px}
-#gia .pr-badge{position:absolute;top:14px;right:14px;background:#fff;color:#B45309;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+#gia .pr-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#B45309;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+#gia .pr-body .btn{white-space:nowrap;padding-left:12px;padding-right:12px}
 #gia .pr-body{position:relative;margin:-44px 14px 0;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;flex:1;box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
 #gia .pr-perks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
 #gia .pr-perks li{display:flex;gap:9px;align-items:flex-start;line-height:1.4}
@@ -670,6 +681,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #gia .pr-card.tone-12 .pr-band{box-shadow:inset 0 -40px 60px -40px rgba(255,255,255,.25)}
 #gia .pr-card.tone-12{border-color:transparent;box-shadow:0 24px 60px -30px rgba(249,115,22,.7)}
 #gia .pr-card.tone-12:hover{box-shadow:0 30px 70px -28px rgba(249,115,22,.85)}
+#gia .pr-body{justify-content:flex-start}
+#gia .pr-body .btn{margin-top:auto;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#gia .pr-card[data-pack="VV"] .btn{background:linear-gradient(135deg,#FBBF24,#D97706);border:0;color:#1a1204;font-weight:800;box-shadow:0 14px 30px -12px rgba(217,119,6,.85)}
+#gia .pr-card[data-pack="VV"] .btn:hover{transform:translateY(-2px)}
+#gia .pr-card[data-pack="VV"]{box-shadow:0 0 0 1px rgba(217,119,6,.5),0 24px 50px -24px rgba(217,119,6,.7)}
 #gia .pr-table{margin-top:40px;width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 #gia .pr-table th,#gia .pr-table td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line)}
 #gia .pr-table th:first-child,#gia .pr-table td:first-child{text-align:left;color:var(--muted);font-weight:600}
@@ -770,7 +786,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     <div class="pr-foot">
       <span>Chuyển khoản Techcombank, mã QR VietQR</span>
-      <span>Gửi ảnh chuyển khoản trong SSspeed &gt; Tài khoản để được kích hoạt</span>
+      <span>Sau khi chuyển khoản, nhắn Zalo 0346 413 770 kèm Gmail để được kích hoạt</span>
       <span>Mỗi tài khoản Gmail dùng trên một máy tại một thời điểm</span>
     </div>
   </div>
@@ -793,7 +809,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <details open><summary>SSspeed chạy được trên những phiên bản Revit nào?</summary><p>Revit 2022, 2023, 2024, 2025, 2026 và 2027. Bộ cài tự nhận các bản Revit đã có trên máy.</p></details>
       <details><summary>Dùng thử có cần thẻ ngân hàng không?</summary><p>Không. Lần đăng nhập Gmail đầu tiên được dùng thử 30 ngày miễn phí.</p></details>
       <details><summary>Một tài khoản dùng được trên mấy máy?</summary><p>Một máy tại một thời điểm. Muốn chuyển sang máy khác, đăng xuất trên máy cũ rồi đăng nhập lại trên máy mới.</p></details>
-      <details><summary>Mua gói như thế nào?</summary><p>Mở Tài khoản &amp; Giới thiệu, chọn gói, chuyển khoản đúng nội dung, đính kèm ảnh chuyển khoản rồi bấm gửi yêu cầu. Tác giả kiểm tra và kích hoạt, bạn sẽ nhận thông báo qua email.</p></details>
+      <details><summary>Mua gói như thế nào?</summary><p>Chọn gói, chuyển khoản đúng nội dung (số tiền và nội dung đã có sẵn ở mục Chuyển khoản), rồi nhắn Zalo 0346 413 770 kèm Gmail đăng nhập SSspeed. Tác giả kiểm tra và kích hoạt gói cho đúng tài khoản.</p></details>
       <details><summary>Tính năng có tiếng Anh không?</summary><p>Có. Ngôn ngữ đổi ngay trong hộp Tài khoản &amp; Giới thiệu. Đóng và mở lại cửa sổ để áp dụng.</p></details>
       <details><summary>Có hỗ trợ kỹ thuật không?</summary><p>Có. Liên hệ Zalo bên dưới. Ghi rõ phiên bản Revit và thao tác đang làm để được hỗ trợ nhanh hơn.</p></details>
     </div>

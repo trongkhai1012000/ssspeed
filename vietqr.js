@@ -206,7 +206,10 @@
 
   /* ---------------------------------------------------------------- giao diện */
   var css = '' +
-    '.vq-bar{margin:22px 0 4px;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:14px;display:grid;gap:10px;font-size:15px}' +
+    '.vq-bar{position:relative;margin:22px 0 4px;padding:20px 22px;border:1.5px solid #156B73;border-radius:18px;display:grid;gap:12px;font-size:15px;background:linear-gradient(160deg,rgba(21,107,115,.16),rgba(21,107,115,.03) 60%),var(--surface);box-shadow:0 18px 40px -26px rgba(21,107,115,.7)}' +
+    '.vq-bar::before{content:"";position:absolute;left:22px;right:22px;top:-1.5px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#156B73,#E8862E)}' +
+    '.gsi-btn{background:transparent;border-radius:999px;overflow:hidden}' +
+    '.gsi-btn iframe{background:transparent!important;color-scheme:normal}' +
     '.vq-bar b{font-size:16px}.vq-bar p{margin:0;opacity:.8;line-height:1.5}' +
     '.vq-bar label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}' +
     '.vq-bar input{flex:1 1 240px;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit}' +
@@ -413,7 +416,7 @@
         row('Nội dung', info, info) +
       '</div>' +
       '<p class="mp-note">' + (tag === '------' ? 'Đăng nhập Gmail ở mục Bảng giá để nội dung có đoạn mã riêng của bạn. Nếu chưa đăng nhập, ghi thêm Gmail vào lời nhắn chuyển khoản.' : 'Nội dung đã có mã tài khoản của bạn: ' + tag + '.') +
-        ' Sau khi chuyển, mở SSspeed &gt; Tài khoản, chọn ảnh chuyển khoản và gửi yêu cầu kích hoạt.</p>';
+        ' Sau khi chuyển, nhắn Zalo 0346 413 770 kèm Gmail để được kích hoạt.</p>';
     box.querySelectorAll('input[name=mp-pack]').forEach(function (r) {
       r.addEventListener('change', function () { manualPack = r.value; renderManual(); });
     });
@@ -537,7 +540,7 @@
       '<dt>Nội dung</dt><dd>' + info + '</dd><button class="cp" data-c="' + info + '">Chép</button>' +
       '<dt>Tài khoản</dt><dd>' + esc(user.email) + '</dd><span></span>' +
       '</dl>' +
-      '<p style="margin:0;font-size:13.5px;color:#5b6670">Chuyển khoản xong, mở SSspeed &gt; Tài khoản, chọn ảnh chuyển khoản và bấm Gửi yêu cầu kích hoạt. Hỗ trợ: Zalo 0346 413 770.</p>' +
+      '<p style="margin:0;font-size:13.5px;color:#5b6670">Chuyển khoản xong, nhắn Zalo 0346 413 770 kèm Gmail đăng nhập SSspeed để được kích hoạt.</p>' +
       '<button class="x" type="button">Đóng</button>';
     card.querySelectorAll('.cp').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-c'), b); }); });
     pop.classList.add('on');
