@@ -644,33 +644,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<style id="pricing-v2">
+<style id="pricing-v3">
 #gia .pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-#gia .pr-head p.lede{max-width:52ch;margin:0}
-#gia .pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:32px;align-items:stretch}
-#gia .pr-card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
-#gia .pr-card:hover{border-color:var(--brand);box-shadow:0 14px 32px -20px rgba(19,35,42,.45);transform:translateY(-3px)}
-#gia .pr-card.is-best{border-color:var(--cta);box-shadow:0 18px 40px -26px rgba(232,134,46,.55)}
-#gia .pr-name{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-#gia .pr-badge{position:absolute;top:-11px;left:20px;background:var(--cta);color:#0b0b0c;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
-#gia .pr-price{white-space:nowrap;margin-top:14px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
-#gia .pr-price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
-#gia .pr-sub{margin-top:6px;font-size:14px;color:var(--muted);min-height:64px}
-#gia .pr-card > .btn{margin-top:auto}
-#gia .pr-card .vq{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 16px;text-align:center}
-#gia .pr-card .vq button.vq-code{width:150px;height:150px;padding:6px}
-#gia .pr-card .vq small{text-align:center}
-#gia .pr-sub b{color:var(--fg);font-weight:600}
-#gia .pr-save{margin-top:4px;font-size:13px;font-weight:600;color:var(--brand)}
-#gia .pr-qr{margin-top:auto;padding-top:16px}
-#gia .pr-table{margin-top:40px;width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#gia .pr-table th,#gia .pr-table td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line)}
+#gia .pr-head p.lede{max-width:50ch;margin:0}
+#gia .pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin-top:34px;align-items:stretch}
+#gia .pr-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;padding:0 0 20px;background:var(--surface);border:1px solid var(--line);isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+#gia .pr-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(19,35,42,.55)}
+#gia .pr-band{position:relative;padding:20px 20px 74px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));overflow:hidden}
+#gia .pr-band::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
+#gia .pr-name{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+#gia .pr-price{margin-top:10px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gia .pr-price small{font-size:14px;font-weight:600;opacity:.9;letter-spacing:0;margin-left:4px}
+#gia .pr-per{margin-top:8px;font-size:13px;opacity:.92;min-height:19px}
+#gia .pr-badge{position:absolute;top:14px;right:14px;background:#fff;color:#B45309;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+#gia .pr-body{position:relative;margin:-44px 14px 0;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;flex:1;box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
+#gia .pr-perks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+#gia .pr-perks li{display:flex;gap:9px;align-items:flex-start;line-height:1.4}
+#gia .pr-perks li::before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--c2);box-shadow:inset 0 0 0 4px var(--bg);}
+#gia .pr-save{font-size:13px;font-weight:700;color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,transparent);border-radius:10px;padding:7px 10px;margin:0}
+#gia .pr-card .vq{margin:4px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#gia .pr-card .vq button.vq-code,#gia .pr-card .vq button.vq-lock{width:156px;height:156px}
+#gia .pr-card .vq small{font-size:12px;line-height:1.5;opacity:.8}
+#gia .pr-card > .btn,#gia .pr-cta{margin:auto 14px 0;text-align:center}
+#gia .pr-card.dim .pr-band{background:linear-gradient(135deg,#475569,#1F2937)}
+#gia .pr-card.tone-12 .pr-band{box-shadow:inset 0 -40px 60px -40px rgba(255,255,255,.25)}
+#gia .pr-card.tone-12{border-color:transparent;box-shadow:0 24px 60px -30px rgba(249,115,22,.7)}
+#gia .pr-card.tone-12:hover{box-shadow:0 30px 70px -28px rgba(249,115,22,.85)}
+#gia .pr-table{margin-top:40px;width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#gia .pr-table th,#gia .pr-table td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line)}
 #gia .pr-table th:first-child,#gia .pr-table td:first-child{text-align:left;color:var(--muted);font-weight:600}
-#gia .pr-table thead th{font-weight:700;color:var(--fg);background:rgba(127,127,127,.06)}
+#gia .pr-table thead th{font-weight:800;color:var(--fg);background:rgba(127,127,127,.06)}
 #gia .pr-table tbody tr:last-child td{border-bottom:0}
+#gia .pr-table td.hi{color:#B45309;font-weight:700}
 #gia .pr-foot{margin-top:18px;font-size:13px;color:var(--muted);display:flex;gap:10px 22px;flex-wrap:wrap}
-#gia .pr-foot span::before{content:"✓ ";color:var(--brand);font-weight:700}
-@media (max-width:640px){#gia .pr-price{font-size:28px}#gia .pr-table{font-size:12.5px}#gia .pr-table th,#gia .pr-table td{padding:10px 6px}}
+#gia .pr-foot span::before{content:"✓ ";color:var(--brand);font-weight:800}
+@media (max-width:640px){#gia .pr-price{font-size:30px}#gia .pr-table{font-size:12.5px}#gia .pr-table th,#gia .pr-table td{padding:10px 6px}}
 </style>
 <section id="gia" aria-labelledby="gia-h">
   <div class="wrap">
@@ -679,57 +687,81 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="kicker">Bảng giá</div>
         <h2 id="gia-h" style="margin-top:10px">Chọn độ dài phù hợp với dự án.</h2>
       </div>
-      <p class="lede">Mọi gói dùng đủ tính năng và không giới hạn số lệnh. Đăng nhập Gmail để xem mã QR chuyển khoản: số tiền và nội dung đã điền sẵn theo tài khoản SSspeed của bạn.</p>
+      <p class="lede">Mọi gói dùng đủ tính năng và không giới hạn số lệnh. Đăng nhập Gmail để xem mã QR, số tiền và nội dung chuyển khoản đã điền sẵn.</p>
     </div>
 
     <div class="pr-grid">
-      <article class="pr-card">
-        
-        <div class="pr-name">Dùng thử</div>
-        <div class="pr-price">Miễn phí<small> 30 ngày</small></div>
-        <p class="pr-sub">Tự động cho lần đăng nhập đầu tiên, không cần thẻ.</p>
-        <p class="pr-save"></p>
-        
-        <a class="btn btn-line" href="#kich-hoat">Bắt đầu</a>
+      <article class="pr-card" style="--c1:#059669;--c2:#65A30D">
+        <div class="pr-band">
+          
+          <div class="pr-name">Dùng thử</div>
+          <div class="pr-price">Miễn phí</div>
+          <div class="pr-per">30 ngày, không cần thẻ</div>
+        </div>
+        <div class="pr-body">
+          <ul class="pr-perks"><li>Đủ tính năng trong 30 ngày</li><li>Tự động cho lần đăng nhập đầu</li><li>1 máy</li></ul>
+          
+          <a class="btn btn-line" href="#kich-hoat">Bắt đầu</a>
+        </div>
       </article>
-      <article class="pr-card" data-pack="1T" data-price="49000">
-        
-        <div class="pr-name">1 tháng</div>
-        <div class="pr-price">49.000 đ<small> / tháng</small></div>
-        <p class="pr-sub">Thử một dự án cụ thể.</p>
-        <p class="pr-save"></p>
-        <a class="btn btn-line" href="#kich-hoat">Chọn gói</a>
+      <article class="pr-card" data-pack="1T" data-price="49000" style="--c1:#2563EB;--c2:#06B6D4">
+        <div class="pr-band">
+          
+          <div class="pr-name">1 tháng</div>
+          <div class="pr-price">49.000 đ</div>
+          <div class="pr-per">Thử một dự án cụ thể</div>
+        </div>
+        <div class="pr-body">
+          <ul class="pr-perks"><li>Đủ tính năng, không giới hạn lệnh</li><li>Dùng trên 1 máy</li><li>Hỗ trợ qua Zalo</li></ul>
+          
+          <a class="btn btn-line" href="#kich-hoat">Chọn gói</a>
+        </div>
       </article>
-      <article class="pr-card" data-pack="6T" data-price="249000">
-        
-        <div class="pr-name">6 tháng</div>
-        <div class="pr-price">249.000 đ</div>
-        <p class="pr-sub"><b>≈ 41.500 đ</b> / tháng. Đủ cho một dự án đến khi bàn giao.</p>
-        <p class="pr-save"></p>
-        <a class="btn btn-line" href="#kich-hoat">Chọn gói</a>
+      <article class="pr-card" data-pack="6T" data-price="249000" style="--c1:#7C3AED;--c2:#DB2777">
+        <div class="pr-band">
+          
+          <div class="pr-name">6 tháng</div>
+          <div class="pr-price">249.000 đ</div>
+          <div class="pr-per">≈ 41.500 đ / tháng</div>
+        </div>
+        <div class="pr-body">
+          <ul class="pr-perks"><li>Đủ cho một dự án đến khi bàn giao</li><li>Dùng trên 1 máy</li><li>Hỗ trợ qua Zalo</li></ul>
+          
+          <a class="btn btn-line" href="#kich-hoat">Chọn gói</a>
+        </div>
       </article>
-      <article class="pr-card is-best" data-pack="12T" data-price="449000">
-        <span class="pr-badge">TIẾT KIỆM NHẤT</span>
-        <div class="pr-name">12 tháng</div>
-        <div class="pr-price">449.000 đ</div>
-        <p class="pr-sub"><b>≈ 37.400 đ</b> / tháng. Phù hợp khi làm cả năm.</p>
-        <p class="pr-save">Tiết kiệm 139.000 đ so với 12 tháng lẻ</p>
-        <a class="btn btn-cta" href="#kich-hoat">Chọn 12 tháng</a>
+      <article class="pr-card tone-12" data-pack="12T" data-price="449000" style="--c1:#F97316;--c2:#DC2626">
+        <div class="pr-band">
+          <span class="pr-badge">TIẾT KIỆM NHẤT</span>
+          <div class="pr-name">12 tháng</div>
+          <div class="pr-price">449.000 đ</div>
+          <div class="pr-per">≈ 37.400 đ / tháng</div>
+        </div>
+        <div class="pr-body">
+          <ul class="pr-perks"><li>Phù hợp khi làm cả năm</li><li>Dùng trên 1 máy</li><li>Hỗ trợ qua Zalo</li></ul>
+          <p class="pr-save">Tiết kiệm 139.000 đ so với mua 12 tháng lẻ</p>
+          <a class="btn btn-cta" href="#kich-hoat">Chọn 12 tháng</a>
+        </div>
       </article>
-      <article class="pr-card" data-pack="VV" data-price="990000">
-        
-        <div class="pr-name">Vĩnh viễn</div>
-        <div class="pr-price">990.000 đ</div>
-        <p class="pr-sub">Mua một lần, không giới hạn thời gian sử dụng.</p>
-        <p class="pr-save"></p>
-        <a class="btn btn-line" href="#kich-hoat">Chọn vĩnh viễn</a>
+      <article class="pr-card" data-pack="VV" data-price="990000" style="--c1:#B45309;--c2:#1F2937">
+        <div class="pr-band">
+          
+          <div class="pr-name">Vĩnh viễn</div>
+          <div class="pr-price">990.000 đ</div>
+          <div class="pr-per">Một lần, dùng mãi</div>
+        </div>
+        <div class="pr-body">
+          <ul class="pr-perks"><li>Không giới hạn thời gian</li><li>Không phải gia hạn</li><li>Dùng trên 1 máy</li></ul>
+          
+          <a class="btn btn-line" href="#kich-hoat">Chọn vĩnh viễn</a>
+        </div>
       </article>
     </div>
 
     <table class="pr-table">
       <thead><tr><th></th><th>Dùng thử</th><th>1 tháng</th><th>6 tháng</th><th>12 tháng</th><th>Vĩnh viễn</th></tr></thead>
       <tbody>
-        <tr><td>Thời hạn</td><td>30 ngày</td><td>1 tháng</td><td>6 tháng</td><td>12 tháng</td><td>Không giới hạn</td></tr>
+        <tr><td>Thời hạn</td><td>30 ngày</td><td>1 tháng</td><td>6 tháng</td><td class="hi">12 tháng</td><td class="hi">Không giới hạn</td></tr>
         <tr><td>Số máy</td><td>1 máy</td><td>1 máy</td><td>1 máy</td><td>1 máy</td><td>1 máy</td></tr>
         <tr><td>Tính năng</td><td>Đầy đủ</td><td>Đầy đủ</td><td>Đầy đủ</td><td>Đầy đủ</td><td>Đầy đủ</td></tr>
         <tr><td>Thanh toán</td><td>Không cần</td><td>Chuyển khoản QR</td><td>Chuyển khoản QR</td><td>Chuyển khoản QR</td><td>Chuyển khoản QR</td></tr>
@@ -741,6 +773,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span>Gửi ảnh chuyển khoản trong SSspeed &gt; Tài khoản để được kích hoạt</span>
       <span>Mỗi tài khoản Gmail dùng trên một máy tại một thời điểm</span>
     </div>
+  </div>
+</section>
+
+<section id="chuyen-khoan" aria-labelledby="ck-h">
+  <div class="wrap">
+    <div class="kicker">Chuyển khoản</div>
+    <h2 id="ck-h" style="margin-top:10px">Không quét được QR? Nhập tay theo thông tin này.</h2>
+    <p class="lede">Chọn gói, rồi chép từng dòng vào app ngân hàng. Nội dung chuyển khoản cần đúng để tác giả kích hoạt đúng tài khoản; đăng nhập Gmail để có đoạn mã riêng.</p>
+    <div id="manual-pay" class="mp" aria-live="polite"></div>
   </div>
 </section>
 
@@ -1225,7 +1266,8 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
   }
 })();
 </script>
-<script>window.SSSPEED_GOOGLE_CLIENT_ID = '395735756677-bo4kf5fbvik92737s1lnn0ohcpirjku7.apps.googleusercontent.com'; /* Client ID loại Web application (Google Cloud dự án SSspeed) */</script>
+<script>window.SSSPEED_GOOGLE_CLIENT_ID = '395735756677-bo4kf5fbvik92737s1lnn0ohcpirjku7.apps.googleusercontent.com';
+window.SSSPEED_SERVER_URL = 'https://script.google.com/macros/s/AKfycbxdGpiXg5s0nVZSdC4T7UEmiZRoO5Xu71QS6CMuKA-Lr6NevR3trqvot-j_pOnS3kyLuQ/exec'; /* Client ID loại Web application (Google Cloud dự án SSspeed) */</script>
 <script src="vietqr.js"></script>
 </body>
 </html>

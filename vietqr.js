@@ -235,6 +235,8 @@
   // https://trongkhai1012000.github.io (và http://localhost:8812 khi thử). Để trống = chưa bật đăng nhập.
   var CLIENT_ID = window.SSSPEED_GOOGLE_CLIENT_ID || '';
   var SKEY = 'ssspeed-web-user';
+  var IDKEY = 'ssspeed-web-id';
+  var SERVER = window.SSSPEED_SERVER_URL || '';
   var user = null;                       // { email, name, picture, exp }
 
   css = '' +
@@ -246,7 +248,45 @@
     '.vq button.vq-lock{all:unset;cursor:pointer;box-sizing:border-box;width:150px;aspect-ratio:1;border-radius:12px;border:1.5px dashed rgba(127,127,127,.55);display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font-size:12.5px;line-height:1.35;padding:12px;opacity:.85;transition:border-color .2s ease,opacity .2s ease}' +
     '.vq button.vq-lock:hover{border-color:#E8862E;opacity:1}.vq button.vq-lock:focus-visible{outline:3px solid #E8862E;outline-offset:3px}' +
     '.vq .vq-lock svg{width:26px;height:26px}' +
-    '[data-pack].is-picked{box-shadow:0 0 0 2px #E8862E}';
+    '[data-pack].is-picked{box-shadow:0 0 0 2px #E8862E}' +
+    '.buyer{margin-top:16px;padding:20px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
+    '.buyer-steps{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}' +
+    '.buyer-steps span{padding:5px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.35);opacity:.55}.buyer-steps span.on{opacity:1;background:#156B73;color:#fff;border-color:#156B73}' +
+    '.buyer-title h4{margin:0;font-size:18px;letter-spacing:-.01em}.buyer-title p{margin:4px 0 0;font-size:13px;opacity:.75;line-height:1.5}' +
+    '.bp-set{border:0;margin:0;padding:0;min-width:0}.bp-set legend{font-size:13px;font-weight:700;margin-bottom:8px;opacity:.9}' +
+    '.bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}' +
+    '.bp{position:relative;cursor:pointer;display:block}.bp input{position:absolute;opacity:0;pointer-events:none}' +
+    '.bp-in{display:grid;gap:2px;padding:12px 12px 11px;border-radius:14px;border:1.5px solid rgba(127,127,127,.35);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;background:var(--bg)}' +
+    '.bp-in b{font-size:14px}.bp-in small{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}' +
+    '.bp:hover .bp-in{transform:translateY(-2px)}' +
+    '.bp input:checked + .bp-in{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 24px -14px var(--c2)}' +
+    '.bp input:focus-visible + .bp-in{outline:3px solid #E8862E;outline-offset:2px}' +
+    '.buyer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+    '.bf{display:grid;gap:6px;min-width:0}.bf.wide{grid-column:1/-1}' +
+    '.bf-lab{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;opacity:.9}' +
+    '.bf-lab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}' +
+    '.buyer input,.buyer textarea{font:inherit;font-size:14.5px;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(127,127,127,.35);background:var(--bg);color:inherit;min-width:0;width:100%;box-sizing:border-box;transition:border-color .2s ease,box-shadow .2s ease}' +
+    '.buyer input:focus,.buyer textarea:focus{outline:0;border-color:#156B73;box-shadow:0 0 0 4px rgba(21,107,115,.18)}' +
+    '.buyer textarea{resize:vertical}' +
+    '.buyer-act{display:flex;align-items:center;gap:14px;flex-wrap:wrap}' +
+    '.buyer-send{font:inherit;font-weight:800;font-size:15px;padding:13px 26px;border-radius:999px;border:0;color:#fff;cursor:pointer;background:linear-gradient(135deg,#F97316,#DC2626);box-shadow:0 16px 28px -16px rgba(220,38,38,.8);transition:transform .2s ease,box-shadow .2s ease}' +
+    '.buyer-send:hover{transform:translateY(-2px)}.buyer-send:disabled{opacity:.6;cursor:default;transform:none}' +
+    '.buyer-msg{font-size:13.5px;color:#E8862E}.buyer-msg.ok{color:#2E7D32}' +
+    '@media (max-width:560px){.buyer-grid{grid-template-columns:1fr}.buyer{padding:16px}}' +
+    '.mp{margin-top:26px;display:grid;gap:14px;max-width:760px}' +
+    '.mp-pick{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.mp-chip{position:relative;cursor:pointer}.mp-chip input{position:absolute;opacity:0;pointer-events:none}' +
+    '.mp-chip span{display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(127,127,127,.4);font-weight:700;font-size:14px}' +
+    '.mp-chip input:checked + span{background:#156B73;border-color:#156B73;color:#fff}' +
+    '.mp-chip input:focus-visible + span{outline:3px solid #E8862E;outline-offset:2px}' +
+    '.mp-card{border:1px solid rgba(127,127,127,.3);border-radius:18px;padding:6px 16px;background:var(--surface)}' +
+    '.mp-row{display:grid;grid-template-columns:130px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed rgba(127,127,127,.3)}' +
+    '.mp-row:last-child{border-bottom:0}' +
+    '.mp-k{font-size:13px;opacity:.7}.mp-v{font-size:15px;font-variant-numeric:tabular-nums;word-break:break-word}' +
+    '.mp-cp{font:inherit;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}' +
+    '.mp-cp:hover{border-color:#156B73;color:#156B73}' +
+    '.mp-note{margin:0;font-size:13px;opacity:.78;line-height:1.55}' +
+    '@media (max-width:560px){.mp-row{grid-template-columns:1fr auto}.mp-k{grid-column:1/-1}}';
   st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // Khung đăng nhập, đặt trước nhóm bảng giá
@@ -283,6 +323,105 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var gisState = CLIENT_ID ? 'loading' : 'off';   // off | loading | ready | fail
+  var PACKS = [
+    { v: '1T', t: '1 tháng', p: '49.000 đ', c: ['#2563EB', '#06B6D4'] },
+    { v: '6T', t: '6 tháng', p: '249.000 đ', c: ['#7C3AED', '#DB2777'] },
+    { v: '12T', t: '12 tháng', p: '449.000 đ', c: ['#F97316', '#DC2626'] },
+    { v: 'VV', t: 'Vĩnh viễn', p: '990.000 đ', c: ['#B45309', '#1F2937'] }
+  ];
+  function buyerFormHtml() {
+    var sel = picked && picked.pack ? picked.pack : '';
+    var chips = PACKS.map(function (k) {
+      return '<label class="bp" style="--c1:' + k.c[0] + ';--c2:' + k.c[1] + '"><input type="radio" name="pack" value="' + k.v + '"' + (sel === k.v ? ' checked' : '') + '>' +
+        '<span class="bp-in"><b>' + k.t + '</b><small>' + k.p + '</small></span></label>';
+    }).join('');
+    var ic = {
+      user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+      phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+      org: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+      note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+    };
+    var f = function (icon, label, inner, wide) {
+      return '<label class="bf' + (wide ? ' wide' : '') + '"><span class="bf-lab">' + ic[icon] + label + '</span>' + inner + '</label>';
+    };
+    return '<form id="buyer-form" class="buyer" novalidate>' +
+      '<div class="buyer-steps" aria-hidden="true"><span class="on">1 Đăng nhập</span><span class="on">2 Thông tin</span><span>3 Chuyển khoản</span></div>' +
+      '<div class="buyer-title"><h4>Thông tin người mua</h4><p>Tác giả dùng để liên hệ khi cần xác nhận chuyển khoản và xuất hoá đơn. Thông tin chỉ gửi cho tác giả, không đưa vào mã QR.</p></div>' +
+      '<fieldset class="bp-set"><legend>Chọn gói bạn quan tâm</legend><div class="bp-grid">' +
+      '<label class="bp" style="--c1:#64748B;--c2:#334155"><input type="radio" name="pack" value=""' + (sel === '' ? ' checked' : '') + '><span class="bp-in"><b>Chưa chọn</b><small>Chọn sau</small></span></label>' +
+      chips + '</div></fieldset>' +
+      '<div class="buyer-grid">' +
+      f('user', 'Họ và tên *', '<input name="name" autocomplete="name" maxlength="80" value="' + esc(user.name || '') + '" placeholder="Nguyễn Văn A">') +
+      f('phone', 'Số điện thoại *', '<input name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678">') +
+      f('org', 'Đơn vị / công ty', '<input name="company" autocomplete="organization" maxlength="120" placeholder="Tuỳ chọn">') +
+      f('pin', 'Địa chỉ (xuất hoá đơn)', '<input name="address" autocomplete="street-address" maxlength="200" placeholder="Tuỳ chọn">') +
+      f('note', 'Ghi chú', '<textarea name="note" rows="2" maxlength="300" placeholder="Ví dụ: mua cho 3 máy"></textarea>', true) +
+      '</div>' +
+      '<div class="buyer-act"><button type="submit" class="buyer-send"><span>Gửi thông tin</span></button><span class="buyer-msg" aria-live="polite"></span></div>' +
+      '</form>';
+  }
+
+  function bindBuyerForm() {
+    var f = document.getElementById('buyer-form');
+    if (!f) return;
+    var msg = f.querySelector('.buyer-msg'), btn = f.querySelector('.buyer-send');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.classList.remove('ok');
+      var chk = f.querySelector('input[name=pack]:checked');
+      var d = { name: f.name.value.trim(), phone: f.phone.value.trim(), company: f.company.value.trim(),
+                address: f.address.value.trim(), note: f.note.value.trim(), pack: chk ? chk.value : '' };
+      var ph = d.phone.replace(/[\s.\-]/g, '');
+      if (d.name.length < 2) { msg.textContent = 'Nhập họ và tên.'; f.name.focus(); return; }
+      if (!/^(\+?84|0)[0-9]{9}$/.test(ph)) { msg.textContent = 'Số điện thoại chưa đúng (ví dụ 0912345678).'; f.phone.focus(); return; }
+      var idTok = '';
+      try { idTok = sessionStorage.getItem(IDKEY) || ''; } catch (x) {}
+      if (!idTok || !SERVER) { msg.textContent = 'Phiên đăng nhập đã hết. Hãy đăng nhập lại Google rồi gửi lại.'; return; }
+      btn.disabled = true; msg.textContent = 'Đang lưu…';
+      d.action = 'buyer_info'; d.id_token = idTok; d.phone = ph;
+      fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          msg.textContent = j.message || (j.ok ? 'Đã lưu.' : 'Chưa lưu được.');
+          if (j.ok) { msg.classList.add('ok'); } else { msg.classList.remove('ok'); }
+          btn.disabled = false;
+        })
+        .catch(function () { msg.textContent = 'Không gửi được. Thử lại sau, hoặc nhắn Zalo 0346 413 770.'; btn.disabled = false; });
+    });
+  }
+
+  var manualPack = '12T';
+  function renderManual() {
+    var box = document.getElementById('manual-pay');
+    if (!box) return;
+    var PK = [['1T', '1 tháng', 49000], ['6T', '6 tháng', 249000], ['12T', '12 tháng', 449000], ['VV', 'Vĩnh viễn', 990000]];
+    var pk = PK.filter(function (k) { return k[0] === manualPack; })[0] || PK[2];
+    var amt = amountOf(pk[2], pk[0]), info = ck(pk[0]);
+    var row = function (label, value, copyVal) {
+      return '<div class="mp-row"><span class="mp-k">' + label + '</span><b class="mp-v">' + value + '</b>' +
+        '<button type="button" class="mp-cp" data-c="' + esc(copyVal) + '">Chép</button></div>';
+    };
+    box.innerHTML = '<div class="mp-pick" role="radiogroup" aria-label="Chọn gói">' + PK.map(function (k) {
+        return '<label class="mp-chip"><input type="radio" name="mp-pack" value="' + k[0] + '"' + (k[0] === pk[0] ? ' checked' : '') + '><span>' + k[1] + '</span></label>';
+      }).join('') + '</div>' +
+      '<div class="mp-card">' +
+        row('Ngân hàng', BANK.name, BANK.name) +
+        row('Số tài khoản', BANK.account, BANK.account) +
+        row('Chủ tài khoản', 'NGUYỄN TRỌNG KHẢI', 'NGUYEN TRONG KHAI') +
+        row('Số tiền', vnd(amt), String(amt)) +
+        row('Nội dung', info, info) +
+      '</div>' +
+      '<p class="mp-note">' + (tag === '------' ? 'Đăng nhập Gmail ở mục Bảng giá để nội dung có đoạn mã riêng của bạn. Nếu chưa đăng nhập, ghi thêm Gmail vào lời nhắn chuyển khoản.' : 'Nội dung đã có mã tài khoản của bạn: ' + tag + '.') +
+        ' Sau khi chuyển, mở SSspeed &gt; Tài khoản, chọn ảnh chuyển khoản và gửi yêu cầu kích hoạt.</p>';
+    box.querySelectorAll('input[name=mp-pack]').forEach(function (r) {
+      r.addEventListener('change', function () { manualPack = r.value; renderManual(); });
+    });
+    box.querySelectorAll('.mp-cp').forEach(function (b) {
+      b.addEventListener('click', function () { copy(b.getAttribute('data-c'), b); });
+    });
+  }
+
   function drawAccount() {
     var kh = document.getElementById('kh-account');
     if (kh) {
@@ -306,13 +445,16 @@
 
   function drawBar() {
     drawAccount();
+    renderManual();
     if (user) {
       bar.innerHTML = '<div class="vq-row">' +
         (user.picture ? '<img class="vq-ava" src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
         '<div class="vq-who"><b>' + esc(user.name || user.email) + '</b><small>' + esc(user.email) + ' · mã tài khoản ' + tag + '</small></div>' +
         '<button type="button" class="vq-out">Đăng xuất</button></div>' +
-        '<p>Mã QR ở mỗi gói đã điền sẵn ngân hàng, số tiền và nội dung chuyển khoản theo tài khoản này, giống hệt cửa sổ Tài khoản trong SSspeed. Bấm vào mã để phóng to.</p>';
+        '<p>Mã QR ở mỗi gói đã điền sẵn ngân hàng, số tiền và nội dung chuyển khoản theo tài khoản này, giống hệt cửa sổ Tài khoản trong SSspeed. Bấm vào mã để phóng to.</p>' +
+        buyerFormHtml();
       bar.querySelector('.vq-out').addEventListener('click', signOut);
+      bindBuyerForm();
       return;
     }
     bar.innerHTML = '<b>Đăng nhập để xem mã QR chuyển khoản</b>' +
@@ -331,6 +473,7 @@
   function onCredential(resp) {
     var u = userFromCredential(resp && resp.credential);
     if (!u) { drawBar(); return; }
+    try { sessionStorage.setItem(IDKEY, resp.credential); } catch (e) {}
     setUser(u, true);
   }
   function setUser(u, fresh) {
@@ -346,7 +489,7 @@
   }
   function signOut() {
     try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {}
-    user = null; tag = '------'; save(); drawBar(); render();
+    user = null; tag = '------'; save(); try { sessionStorage.removeItem(IDKEY); } catch (e) {} drawBar(); render();
   }
   function loadGis() {
     if (!CLIENT_ID) return;
@@ -409,7 +552,7 @@
       if (!box) {
         box = document.createElement('div'); box.className = 'vq';
         var anchor = pl.querySelector('.btn, a.btn');
-        if (anchor) pl.insertBefore(box, anchor); else pl.appendChild(box);
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor); else pl.appendChild(box);
       }
       var amt = amountOf(price, pack);
       if (!user) {
@@ -444,6 +587,7 @@
     picked = { pack: code, el: el };
   })();
 
+  renderManual();
   user = restore();
   if (user) { setUser(user, false); } else { drawBar(); render(); }
   loadGis();
