@@ -266,6 +266,8 @@
     '.bp:hover .bp-in{transform:translateY(-2px)}' +
     '.bp input:checked + .bp-in{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 24px -14px var(--c2)}' +
     '.bp input:focus-visible + .bp-in{outline:3px solid #E8862E;outline-offset:2px}' +
+    '.buyer select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit}' +
+    '.buyer-file{width:100%;font:inherit;font-size:13px}.buyer-fname{font-size:12.5px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}' +
     '.buyer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.bf{display:grid;gap:6px;min-width:0}.bf.wide{grid-column:1/-1}' +
     '.bf-lab{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;opacity:.9}' +
@@ -335,28 +337,26 @@
     { v: 'VV', t: 'Vĩnh viễn', p: '<s>990.000</s> 891.000 đ', c: ['#B45309', '#1F2937'] }
   ];
   function buyerFormHtml() {
-    var sel = picked && picked.pack ? picked.pack : '';
-    var chips = PACKS.map(function (k) {
-      return '<label class="bp" style="--c1:' + k.c[0] + ';--c2:' + k.c[1] + '"><input type="radio" name="pack" value="' + k.v + '"' + (sel === k.v ? ' checked' : '') + '>' +
-        '<span class="bp-in"><b>' + k.t + '</b><small>' + k.p + '</small></span></label>';
-    }).join('');
     var ic = {
       user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
       phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
-      org: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg>',
-      pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-      note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+      pack: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>',
+      img: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>'
     };
     var f = function (icon, label, inner, wide) {
       return '<label class="bf' + (wide ? ' wide' : '') + '"><span class="bf-lab">' + ic[icon] + label + '</span>' + inner + '</label>';
     };
+    var opts = [['', 'Chọn gói'], ['1T', '1 tháng - 49.000 đ'], ['6T', '6 tháng - 249.000 đ'], ['12T', '12 tháng - 449.000 đ'], ['VV', 'Vĩnh viễn - 891.000 đ']]
+      .map(function (o) { return '<option value="' + o[0] + '"' + (picked && picked.pack === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
     return '<form id="buyer-form" class="buyer" novalidate>' +
-      '<div class="buyer-title"><h4>Tư vấn chọn gói</h4><p>Để lại thông tin, tác giả sẽ liên hệ tư vấn gói phù hợp và xác nhận chuyển khoản. Thông tin chỉ gửi cho tác giả.</p></div>' +
+      '<div class="buyer-title"><h4>Yêu cầu kích hoạt gói</h4><p>Đã chuyển khoản? Chọn gói, tải ảnh chuyển khoản rồi gửi. Tác giả sẽ kích hoạt gói cho tài khoản Gmail này.</p></div>' +
       '<div class="buyer-grid">' +
       f('user', 'Họ và tên *', '<input name="name" autocomplete="name" maxlength="80" value="' + esc(user.name || '') + '" placeholder="Nguyễn Văn A">') +
       f('phone', 'Số điện thoại *', '<input name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678">') +
+      f('pack', 'Gói đã chuyển khoản *', '<select name="pack" required>' + opts + '</select>') +
+      f('img', 'Ảnh chuyển khoản *', '<input name="proof" type="file" accept="image/*" class="buyer-file"><span class="buyer-fname">Chưa chọn ảnh</span>', false) +
       '</div>' +
-      '<div class="buyer-act"><button type="submit" class="buyer-send"><span>Gửi yêu cầu tư vấn</span></button><span class="buyer-msg" aria-live="polite"></span></div>' +
+      '<div class="buyer-act"><button type="submit" class="buyer-send"><span>Gửi yêu cầu kích hoạt</span></button><span class="buyer-msg" aria-live="polite"></span></div>' +
       '</form>';
   }
 
@@ -364,28 +364,44 @@
     var f = document.getElementById('buyer-form');
     if (!f) return;
     var msg = f.querySelector('.buyer-msg'), btn = f.querySelector('.buyer-send');
+    var file = f.querySelector('input[name=proof]'), fname = f.querySelector('.buyer-fname');
+    if (file) file.addEventListener('change', function () {
+      fname.textContent = file.files && file.files[0] ? file.files[0].name : 'Chưa chọn ảnh';
+    });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       msg.classList.remove('ok');
-      var chk = f.querySelector('input[name=pack]:checked');
-      var d = { name: f.name.value.trim(), phone: f.phone.value.trim(), company: '',
-                note: '', pack: chk ? chk.value : '' };
-      var ph = d.phone.replace(/[\s.\-]/g, '');
-      if (d.name.length < 2) { msg.textContent = 'Nhập họ và tên.'; f.name.focus(); return; }
+      var name = f.name.value.trim(), ph = f.phone.value.trim().replace(/[\s.\-]/g, '');
+      var pack = f.pack.value;
+      if (name.length < 2) { msg.textContent = 'Nhập họ và tên.'; f.name.focus(); return; }
       if (!/^(\+?84|0)[0-9]{9}$/.test(ph)) { msg.textContent = 'Số điện thoại chưa đúng (ví dụ 0912345678).'; f.phone.focus(); return; }
+      if (!pack) { msg.textContent = 'Chọn gói đã chuyển khoản.'; f.pack.focus(); return; }
+      var img = file && file.files && file.files[0];
+      if (!img) { msg.textContent = 'Tải ảnh chuyển khoản.'; return; }
+      if (img.size > 4 * 1024 * 1024) { msg.textContent = 'Ảnh quá lớn (tối đa 4 MB).'; return; }
       var idTok = '';
       try { idTok = sessionStorage.getItem(IDKEY) || ''; } catch (x) {}
       if (!idTok || !SERVER) { msg.textContent = 'Phiên đăng nhập đã hết. Hãy đăng nhập lại Google rồi gửi lại.'; return; }
-      btn.disabled = true; msg.textContent = 'Đang lưu…';
-      d.action = 'buyer_info'; d.id_token = idTok; d.phone = ph;
-      fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          msg.textContent = j.message || (j.ok ? 'Đã lưu.' : 'Chưa lưu được.');
-          if (j.ok) { msg.classList.add('ok'); } else { msg.classList.remove('ok'); }
-          btn.disabled = false;
-        })
-        .catch(function () { msg.textContent = 'Không gửi được. Thử lại sau, hoặc nhắn Zalo 0346 413 770.'; btn.disabled = false; });
+      btn.disabled = true; msg.textContent = 'Đang gửi…';
+      var reader = new FileReader();
+      reader.onload = function () {
+        var b64 = String(reader.result || '').split(',')[1] || '';
+        var body = {
+          product: 'SSspeed', landing: 'web', id_token: idTok, machine: 'Landing web', user: name, version: 'landing',
+          buy_pack: pack, buy_ck: ck(pack) + ' | ' + name + ' | ' + ph,
+          image: b64, imageType: img.type || 'image/png', imageName: img.name || 'chuyen-khoan.png'
+        };
+        fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            msg.textContent = j.message || (j.ok ? 'Đã gửi yêu cầu. Tác giả sẽ kích hoạt gói sớm nhất.' : 'Chưa gửi được.');
+            msg.classList.toggle('ok', !!j.ok);
+            btn.disabled = false;
+          })
+          .catch(function () { msg.textContent = 'Không gửi được. Thử lại sau, hoặc nhắn Zalo 0346 413 770.'; btn.disabled = false; });
+      };
+      reader.onerror = function () { msg.textContent = 'Không đọc được ảnh, thử ảnh khác.'; btn.disabled = false; };
+      reader.readAsDataURL(img);
     });
   }
 
