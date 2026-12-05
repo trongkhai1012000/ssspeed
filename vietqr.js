@@ -357,8 +357,6 @@
       '<div class="buyer-grid">' +
       f('user', 'Họ và tên *', '<input name="name" autocomplete="name" maxlength="80" value="' + esc(user.name || '') + '" placeholder="Nguyễn Văn A">') +
       f('phone', 'Số điện thoại *', '<input name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678">') +
-      f('org', 'Đơn vị / công ty', '<input name="company" autocomplete="organization" maxlength="120" placeholder="Tuỳ chọn">') +
-      f('note', 'Ghi chú', '<textarea name="note" rows="2" maxlength="300" placeholder="Ví dụ: mua cho 3 máy"></textarea>', true) +
       '</div>' +
       '<div class="buyer-act"><button type="submit" class="buyer-send"><span>Gửi thông tin</span></button><span class="buyer-msg" aria-live="polite"></span></div>' +
       '</form>';
@@ -372,8 +370,8 @@
       e.preventDefault();
       msg.classList.remove('ok');
       var chk = f.querySelector('input[name=pack]:checked');
-      var d = { name: f.name.value.trim(), phone: f.phone.value.trim(), company: f.company.value.trim(),
-                note: f.note.value.trim(), pack: chk ? chk.value : '' };
+      var d = { name: f.name.value.trim(), phone: f.phone.value.trim(), company: '',
+                note: '', pack: chk ? chk.value : '' };
       var ph = d.phone.replace(/[\s.\-]/g, '');
       if (d.name.length < 2) { msg.textContent = 'Nhập họ và tên.'; f.name.focus(); return; }
       if (!/^(\+?84|0)[0-9]{9}$/.test(ph)) { msg.textContent = 'Số điện thoại chưa đúng (ví dụ 0912345678).'; f.phone.focus(); return; }
