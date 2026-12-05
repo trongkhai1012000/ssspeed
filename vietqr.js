@@ -351,15 +351,15 @@
       return '<label class="bf' + (wide ? ' wide' : '') + '"><span class="bf-lab">' + ic[icon] + label + '</span>' + inner + '</label>';
     };
     return '<form id="buyer-form" class="buyer" novalidate>' +
-      '<div class="buyer-title"><h4>Thông tin người mua</h4><p>Tác giả dùng để liên hệ khi cần xác nhận chuyển khoản. Thông tin chỉ gửi cho tác giả, không đưa vào mã QR.</p></div>' +
-      '<fieldset class="bp-set"><legend>Chọn gói bạn quan tâm</legend><div class="bp-grid">' +
+      '<div class="buyer-title"><h4>Tư vấn chọn gói</h4><p>Để lại thông tin, tác giả sẽ liên hệ tư vấn gói phù hợp và xác nhận chuyển khoản. Thông tin chỉ gửi cho tác giả.</p></div>' +
+      '<fieldset class="bp-set"><legend>Gói bạn quan tâm</legend><div class="bp-grid">' +
       '<label class="bp" style="--c1:#64748B;--c2:#334155"><input type="radio" name="pack" value=""' + (sel === '' ? ' checked' : '') + '><span class="bp-in"><b>Chưa chọn</b><small>Chọn sau</small></span></label>' +
       chips + '</div></fieldset>' +
       '<div class="buyer-grid">' +
       f('user', 'Họ và tên *', '<input name="name" autocomplete="name" maxlength="80" value="' + esc(user.name || '') + '" placeholder="Nguyễn Văn A">') +
       f('phone', 'Số điện thoại *', '<input name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678">') +
       '</div>' +
-      '<div class="buyer-act"><button type="submit" class="buyer-send"><span>Gửi thông tin</span></button><span class="buyer-msg" aria-live="polite"></span></div>' +
+      '<div class="buyer-act"><button type="submit" class="buyer-send"><span>Gửi yêu cầu tư vấn</span></button><span class="buyer-msg" aria-live="polite"></span></div>' +
       '</form>';
   }
 
