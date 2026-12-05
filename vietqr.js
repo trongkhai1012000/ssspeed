@@ -283,7 +283,29 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var gisState = CLIENT_ID ? 'loading' : 'off';   // off | loading | ready | fail
+  function drawAccount() {
+    var kh = document.getElementById('kh-account');
+    if (kh) {
+      if (user) {
+        kh.innerHTML = '<div class="vq-row kh-who">' +
+          (user.picture ? '<img class="vq-ava" src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
+          '<div class="vq-who"><b>' + esc(user.name || user.email) + '</b><small>' + esc(user.email) + ' · mã tài khoản ' + tag + '</small></div>' +
+          '<a class="btn btn-line kh-gia" href="#gia">Xem bảng giá</a><button type="button" class="vq-out kh-out">Đăng xuất</button></div>';
+        kh.querySelector('.kh-out').addEventListener('click', signOut);
+      } else {
+        kh.innerHTML = '<div class="kh-login"><div class="gsi-btn"></div>' +
+          '<p class="kh-note">Đăng nhập lần đầu cũng là đăng ký: tự động dùng thử 30 ngày, không cần thẻ. Dùng đúng Gmail đã đăng nhập trong SSspeed.</p>' +
+          (gisState === 'off' ? '<p class="vq-err">Đăng nhập Google đang được thiết lập. Trong lúc chờ, nhắn Zalo 0346 413 770.</p>' : '') +
+          (gisState === 'fail' ? '<p class="vq-err">Không tải được nút đăng nhập Google. Hãy tải lại trang.</p>' : '') + '</div>';
+        if (gisState === 'ready') renderGoogleButton();
+      }
+    }
+    var hd = document.getElementById('hdr-login');
+    if (hd) hd.textContent = user ? (user.name || 'Tài khoản') : 'Đăng nhập';
+  }
+
   function drawBar() {
+    drawAccount();
     if (user) {
       bar.innerHTML = '<div class="vq-row">' +
         (user.picture ? '<img class="vq-ava" src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
@@ -295,15 +317,16 @@
     }
     bar.innerHTML = '<b>Đăng nhập để xem mã QR chuyển khoản</b>' +
       '<p>Dùng đúng Gmail bạn đăng nhập trong SSspeed. Nội dung chuyển khoản sẽ gắn với tài khoản đó để tác giả kích hoạt đúng người.</p>' +
-      '<div class="vq-row"><div id="vq-gbtn"></div></div>' +
+      '<div class="vq-row"><div class="gsi-btn"></div></div>' +
       (gisState === 'off' ? '<p class="vq-err">Đăng nhập Google đang được thiết lập. Trong lúc chờ, nhắn Zalo 0346 413 770 để nhận thông tin chuyển khoản.</p>' : '') +
       (gisState === 'fail' ? '<p class="vq-err">Không tải được nút đăng nhập Google. Kiểm tra kết nối hoặc trình chặn quảng cáo rồi tải lại trang.</p>' : '');
     if (gisState === 'ready') renderGoogleButton();
   }
   function renderGoogleButton() {
-    var el = document.getElementById('vq-gbtn');
-    if (!el || !window.google || !google.accounts || !google.accounts.id) return;
-    google.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', logo_alignment: 'left', locale: 'vi' });
+    if (!window.google || !google.accounts || !google.accounts.id) return;
+    document.querySelectorAll('.gsi-btn').forEach(function (el) {
+      google.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', logo_alignment: 'left', locale: 'vi' });
+    });
   }
   function onCredential(resp) {
     var u = userFromCredential(resp && resp.credential);
@@ -395,7 +418,7 @@
           '<small><b>' + vnd(amt) + '</b></small>';
         box.querySelector('button').addEventListener('click', function () {
           bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          var g = document.getElementById('vq-gbtn');
+          var g = document.querySelector('#gia .gsi-btn');
           if (g) { g.style.outline = '2px solid #E8862E'; g.style.borderRadius = '999px'; setTimeout(function () { g.style.outline = ''; }, 1600); }
         });
         return;
