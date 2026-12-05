@@ -206,7 +206,7 @@
 
   /* ---------------------------------------------------------------- giao diện */
   var css = '' +
-    '.vq-bar{position:relative;margin:22px 0 4px;padding:20px 22px;border:1.5px solid #156B73;border-radius:18px;display:grid;gap:12px;font-size:15px;background:linear-gradient(160deg,rgba(21,107,115,.16),rgba(21,107,115,.03) 60%),var(--surface);box-shadow:0 18px 40px -26px rgba(21,107,115,.7)}' +
+    '.vq-bar{position:relative;margin:22px 0 4px;padding:16px 18px;border:1.5px solid #156B73;border-radius:18px;display:grid;grid-template-columns:minmax(0,440px);justify-content:start;justify-items:start;align-content:start;gap:10px;font-size:15px;background:linear-gradient(160deg,rgba(21,107,115,.16),rgba(21,107,115,.03) 60%),var(--surface);box-shadow:0 18px 40px -26px rgba(21,107,115,.7)}' +
     '.vq-bar::before{content:"";position:absolute;left:22px;right:22px;top:-1.5px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#156B73,#E8862E)}' +
     '.gsi-btn{background:transparent;border-radius:999px;overflow:hidden}' +
     '.gsi-btn iframe{background:transparent!important;color-scheme:normal}' +
@@ -252,7 +252,7 @@
     '.vq button.vq-lock:hover{border-color:#E8862E;opacity:1}.vq button.vq-lock:focus-visible{outline:3px solid #E8862E;outline-offset:3px}' +
     '.vq .vq-lock svg{width:26px;height:26px}' +
     '[data-pack].is-picked{box-shadow:0 0 0 2px #E8862E}' +
-    '.buyer{margin-top:4px;margin-left:0;max-width:440px;width:100%;padding:14px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
+    '.buyer{margin-top:2px;justify-self:start;max-width:440px;width:100%;padding:12px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
     '.buyer-steps{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}' +
     '.buyer-steps span{padding:5px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.35);opacity:.55}.buyer-steps span.on{opacity:1;background:#156B73;color:#fff;border-color:#156B73}' +
     '.buyer-title h4{margin:0;font-size:18px;letter-spacing:-.01em}.buyer-title p{margin:4px 0 0;font-size:13px;opacity:.75;line-height:1.5}' +
