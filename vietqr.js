@@ -252,7 +252,7 @@
     '.vq button.vq-lock:hover{border-color:#E8862E;opacity:1}.vq button.vq-lock:focus-visible{outline:3px solid #E8862E;outline-offset:3px}' +
     '.vq .vq-lock svg{width:26px;height:26px}' +
     '[data-pack].is-picked{box-shadow:0 0 0 2px #E8862E}' +
-    '.buyer{margin-top:16px;margin-left:auto;max-width:520px;width:100%;padding:16px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
+    '.buyer{margin-top:4px;margin-left:0;max-width:440px;width:100%;padding:14px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
     '.buyer-steps{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}' +
     '.buyer-steps span{padding:5px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.35);opacity:.55}.buyer-steps span.on{opacity:1;background:#156B73;color:#fff;border-color:#156B73}' +
     '.buyer-title h4{margin:0;font-size:18px;letter-spacing:-.01em}.buyer-title p{margin:4px 0 0;font-size:13px;opacity:.75;line-height:1.5}' +
@@ -592,6 +592,27 @@
   user = restore();
   if (user) { setUser(user, false); } else { drawBar(); render(); }
   loadGis();
+
+  // Đếm lượt xem bảng giá và lượt bấm Zalo / Facebook / Chọn gói (ẩn danh, gửi nền, lỗi thì bỏ qua)
+  function track(ev, pack) {
+    if (!SERVER) return;
+    try {
+      fetch(SERVER, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'landing_event', event: ev, pack: pack || '' }) }).catch(function () {});
+    } catch (e) { /* bỏ qua */ }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="zalo.me"], a[href*="facebook.com"]');
+    if (a) track(a.href.indexOf('zalo.me') >= 0 ? 'zalo' : 'facebook', '');
+    var b = e.target.closest && e.target.closest('#gia .pr-card .btn');
+    if (b) { var c = b.closest('.pr-card'); track('buy_click', c ? c.getAttribute('data-pack') : ''); }
+  });
+  if ('IntersectionObserver' in window) {
+    var seen = false, gia = document.getElementById('gia');
+    if (gia) new IntersectionObserver(function (en) {
+      if (!seen && en[0].isIntersecting) { seen = true; track('pricing_view', ''); }
+    }, { threshold: 0.2 }).observe(gia);
+  }
 
   window.SSspeedQR = { encode: encode, vietQr: vietQr, emailTag: emailTag, signOut: signOut,
     // chỉ dùng khi thử trang: đưa ID token vào như khi Google trả về
