@@ -350,7 +350,7 @@
     };
     return '<form id="buyer-form" class="buyer" novalidate>' +
       '<div class="buyer-steps" aria-hidden="true"><span class="on">1 Đăng nhập</span><span class="on">2 Thông tin</span><span>3 Chuyển khoản</span></div>' +
-      '<div class="buyer-title"><h4>Thông tin người mua</h4><p>Tác giả dùng để liên hệ khi cần xác nhận chuyển khoản và xuất hoá đơn. Thông tin chỉ gửi cho tác giả, không đưa vào mã QR.</p></div>' +
+      '<div class="buyer-title"><h4>Thông tin người mua</h4><p>Tác giả dùng để liên hệ khi cần xác nhận chuyển khoản. Thông tin chỉ gửi cho tác giả, không đưa vào mã QR.</p></div>' +
       '<fieldset class="bp-set"><legend>Chọn gói bạn quan tâm</legend><div class="bp-grid">' +
       '<label class="bp" style="--c1:#64748B;--c2:#334155"><input type="radio" name="pack" value=""' + (sel === '' ? ' checked' : '') + '><span class="bp-in"><b>Chưa chọn</b><small>Chọn sau</small></span></label>' +
       chips + '</div></fieldset>' +
@@ -358,7 +358,6 @@
       f('user', 'Họ và tên *', '<input name="name" autocomplete="name" maxlength="80" value="' + esc(user.name || '') + '" placeholder="Nguyễn Văn A">') +
       f('phone', 'Số điện thoại *', '<input name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678">') +
       f('org', 'Đơn vị / công ty', '<input name="company" autocomplete="organization" maxlength="120" placeholder="Tuỳ chọn">') +
-      f('pin', 'Địa chỉ (xuất hoá đơn)', '<input name="address" autocomplete="street-address" maxlength="200" placeholder="Tuỳ chọn">') +
       f('note', 'Ghi chú', '<textarea name="note" rows="2" maxlength="300" placeholder="Ví dụ: mua cho 3 máy"></textarea>', true) +
       '</div>' +
       '<div class="buyer-act"><button type="submit" class="buyer-send"><span>Gửi thông tin</span></button><span class="buyer-msg" aria-live="polite"></span></div>' +
@@ -374,7 +373,7 @@
       msg.classList.remove('ok');
       var chk = f.querySelector('input[name=pack]:checked');
       var d = { name: f.name.value.trim(), phone: f.phone.value.trim(), company: f.company.value.trim(),
-                address: f.address.value.trim(), note: f.note.value.trim(), pack: chk ? chk.value : '' };
+                note: f.note.value.trim(), pack: chk ? chk.value : '' };
       var ph = d.phone.replace(/[\s.\-]/g, '');
       if (d.name.length < 2) { msg.textContent = 'Nhập họ và tên.'; f.name.focus(); return; }
       if (!/^(\+?84|0)[0-9]{9}$/.test(ph)) { msg.textContent = 'Số điện thoại chưa đúng (ví dụ 0912345678).'; f.phone.focus(); return; }
