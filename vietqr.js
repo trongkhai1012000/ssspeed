@@ -206,7 +206,7 @@
 
   /* ---------------------------------------------------------------- giao diện */
   var css = '' +
-    '.vq-bar{position:relative;margin:22px 0 4px;padding:16px 18px;border:1.5px solid #156B73;border-radius:18px;display:grid;grid-template-columns:minmax(0,440px);justify-content:start;justify-items:start;align-content:start;gap:10px;font-size:15px;background:linear-gradient(160deg,rgba(21,107,115,.16),rgba(21,107,115,.03) 60%),var(--surface);box-shadow:0 18px 40px -26px rgba(21,107,115,.7)}' +
+    '.vq-bar{position:relative;margin:22px 0 4px;padding:16px 18px;border:1.5px solid #156B73;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font-size:15px;background:linear-gradient(160deg,rgba(21,107,115,.16),rgba(21,107,115,.03) 60%),var(--surface);box-shadow:0 18px 40px -26px rgba(21,107,115,.7)}' +
     '.vq-bar::before{content:"";position:absolute;left:22px;right:22px;top:-1.5px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#156B73,#E8862E)}' +
     '.gsi-btn{background:transparent;border-radius:999px;overflow:hidden}' +
     '.gsi-btn iframe{background:transparent!important;color-scheme:normal}' +
@@ -252,17 +252,17 @@
     '.vq button.vq-lock:hover{border-color:#E8862E;opacity:1}.vq button.vq-lock:focus-visible{outline:3px solid #E8862E;outline-offset:3px}' +
     '.vq .vq-lock svg{width:26px;height:26px}' +
     '[data-pack].is-picked{box-shadow:0 0 0 2px #E8862E}' +
-    '.buyer{margin-top:2px;justify-self:start;max-width:440px;width:100%;padding:12px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
+    '.buyer{margin-top:2px;width:100%;padding:14px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
     '.buyer-steps{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}' +
     '.buyer-steps span{padding:5px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.35);opacity:.55}.buyer-steps span.on{opacity:1;background:#156B73;color:#fff;border-color:#156B73}' +
     '.buyer-title h4{margin:0;font-size:18px;letter-spacing:-.01em}.buyer-title p{margin:4px 0 0;font-size:13px;opacity:.75;line-height:1.5}' +
     '.bp-set{border:0;margin:0;padding:0;min-width:0}.bp-set legend{font-size:13px;font-weight:700;margin-bottom:8px;opacity:.9}' +
-    '.bp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}' +
+    '.bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}' +
     '@media (max-width:620px){.bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
     '@media (max-width:380px){.bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
     '.bp{position:relative;cursor:pointer;display:block}.bp input{position:absolute;opacity:0;pointer-events:none}' +
-    '.bp-in{display:grid;gap:1px;padding:8px 9px 7px;border-radius:14px;border:1.5px solid rgba(127,127,127,.35);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;background:var(--bg)}' +
-    '.bp-in b{font-size:12.5px}.bp-in small{font-size:11px;opacity:.75;font-variant-numeric:tabular-nums}' +
+    '.bp-in{display:grid;gap:1px;padding:8px 6px 7px;text-align:center;border-radius:14px;border:1.5px solid rgba(127,127,127,.35);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;background:var(--bg)}' +
+    '.bp-in b{font-size:12.5px;white-space:nowrap}.bp-in small{font-size:11px;white-space:nowrap;opacity:.75;font-variant-numeric:tabular-nums}' +
     '.bp:hover .bp-in{transform:translateY(-2px)}' +
     '.bp input:checked + .bp-in{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 24px -14px var(--c2)}' +
     '.bp input:focus-visible + .bp-in{outline:3px solid #E8862E;outline-offset:2px}' +
@@ -352,9 +352,6 @@
     };
     return '<form id="buyer-form" class="buyer" novalidate>' +
       '<div class="buyer-title"><h4>Tư vấn chọn gói</h4><p>Để lại thông tin, tác giả sẽ liên hệ tư vấn gói phù hợp và xác nhận chuyển khoản. Thông tin chỉ gửi cho tác giả.</p></div>' +
-      '<fieldset class="bp-set"><legend>Gói bạn quan tâm</legend><div class="bp-grid">' +
-      '<label class="bp" style="--c1:#64748B;--c2:#334155"><input type="radio" name="pack" value=""' + (sel === '' ? ' checked' : '') + '><span class="bp-in"><b>Chưa chọn</b><small>Chọn sau</small></span></label>' +
-      chips + '</div></fieldset>' +
       '<div class="buyer-grid">' +
       f('user', 'Họ và tên *', '<input name="name" autocomplete="name" maxlength="80" value="' + esc(user.name || '') + '" placeholder="Nguyễn Văn A">') +
       f('phone', 'Số điện thoại *', '<input name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="0912 345 678">') +
