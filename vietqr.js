@@ -257,7 +257,9 @@
     '.buyer-steps span{padding:5px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.35);opacity:.55}.buyer-steps span.on{opacity:1;background:#156B73;color:#fff;border-color:#156B73}' +
     '.buyer-title h4{margin:0;font-size:18px;letter-spacing:-.01em}.buyer-title p{margin:4px 0 0;font-size:13px;opacity:.75;line-height:1.5}' +
     '.bp-set{border:0;margin:0;padding:0;min-width:0}.bp-set legend{font-size:13px;font-weight:700;margin-bottom:8px;opacity:.9}' +
-    '.bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}' +
+    '.bp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}' +
+    '@media (max-width:620px){.bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
+    '@media (max-width:380px){.bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
     '.bp{position:relative;cursor:pointer;display:block}.bp input{position:absolute;opacity:0;pointer-events:none}' +
     '.bp-in{display:grid;gap:2px;padding:12px 12px 11px;border-radius:14px;border:1.5px solid rgba(127,127,127,.35);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;background:var(--bg)}' +
     '.bp-in b{font-size:14px}.bp-in small{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}' +
@@ -349,7 +351,6 @@
       return '<label class="bf' + (wide ? ' wide' : '') + '"><span class="bf-lab">' + ic[icon] + label + '</span>' + inner + '</label>';
     };
     return '<form id="buyer-form" class="buyer" novalidate>' +
-      '<div class="buyer-steps" aria-hidden="true"><span class="on">1 Đăng nhập</span><span class="on">2 Thông tin</span><span>3 Chuyển khoản</span></div>' +
       '<div class="buyer-title"><h4>Thông tin người mua</h4><p>Tác giả dùng để liên hệ khi cần xác nhận chuyển khoản. Thông tin chỉ gửi cho tác giả, không đưa vào mã QR.</p></div>' +
       '<fieldset class="bp-set"><legend>Chọn gói bạn quan tâm</legend><div class="bp-grid">' +
       '<label class="bp" style="--c1:#64748B;--c2:#334155"><input type="radio" name="pack" value=""' + (sel === '' ? ' checked' : '') + '><span class="bp-in"><b>Chưa chọn</b><small>Chọn sau</small></span></label>' +
@@ -440,7 +441,7 @@
       }
     }
     var hd = document.getElementById('hdr-login');
-    if (hd) { var full = user ? String(user.name || '').trim() : ''; hd.textContent = user ? (full || 'Tài khoản') : 'Đăng nhập'; hd.title = user ? (user.email || '') : ''; }
+    if (hd) { var full = user ? String(user.name || '').trim() : ''; hd.textContent = user ? (full || 'Tài khoản') : 'Đăng nhập'; hd.title = user ? (user.email || '') : ''; hd.classList.toggle('hdr-signed', !!user); }
   }
 
   function drawBar() {
