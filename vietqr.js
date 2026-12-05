@@ -4,7 +4,7 @@
    Cách dùng: <article class="plan" data-pack="12T" data-price="449000">; nạp file này cuối trang. */
 (function () {
   var BANK = { bin: '970407', name: 'Techcombank', account: '100120008386', owner: 'NGUYEN TRONG KHAI' };
-  var SALE = { pct: 15, until: Date.parse('2026-12-31T23:59:59+07:00'), name: 'Giáng sinh', packs: ['VV'] };
+  var SALE = { pct: 15, until: Date.parse('2026-12-31T23:59:59+07:00'), name: 'Giáng sinh', packs: [] };
   var NAMES = { '1T': 'Gói 1 tháng', '6T': 'Gói 6 tháng', '12T': 'Gói 12 tháng', 'VV': 'Gói vĩnh viễn' };
   var KEY = 'ssspeed-qr-email';
 
@@ -200,7 +200,7 @@
     }, function () { done('------'); });
   }
   function ck(pack) { return 'SSSPEED G' + pack + '-' + tag; }
-  function onSale() { return Date.now() <= SALE.until; }
+  function onSale() { return SALE.packs.length > 0 && Date.now() <= SALE.until; }
   function amountOf(price, pack) { return onSale() && SALE.packs.indexOf(pack) >= 0 ? Math.round(price * (100 - SALE.pct) / 100) : price; }
   function vnd(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' đ'; }
 
@@ -230,17 +230,117 @@
   var plans = Array.prototype.slice.call(document.querySelectorAll('[data-pack][data-price]'));
   if (!plans.length) return;
 
-  // Ô nhập email, đặt trước nhóm bảng giá đầu tiên
+  // ---------------------------------------------------------------- đăng nhập Google (bắt buộc trước khi xem mã QR)
+  // Client ID loại "Web application" của dự án Google Cloud SSspeed; nguồn JavaScript được phép:
+  // https://trongkhai1012000.github.io (và http://localhost:8812 khi thử). Để trống = chưa bật đăng nhập.
+  var CLIENT_ID = window.SSSPEED_GOOGLE_CLIENT_ID || '';
+  var SKEY = 'ssspeed-web-user';
+  var user = null;                       // { email, name, picture, exp }
+
+  css = '' +
+    '.vq-bar .vq-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}' +
+    '.vq-bar .vq-ava{width:36px;height:36px;border-radius:50%;object-fit:cover;background:rgba(127,127,127,.25)}' +
+    '.vq-bar .vq-who{display:grid;line-height:1.35}.vq-bar .vq-who small{opacity:.75;font-size:13px}' +
+    '.vq-bar .vq-out{margin-left:auto;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer}' +
+    '.vq-bar .vq-err{font-size:13px;color:#E8862E;margin:0}' +
+    '.vq button.vq-lock{all:unset;cursor:pointer;box-sizing:border-box;width:150px;aspect-ratio:1;border-radius:12px;border:1.5px dashed rgba(127,127,127,.55);display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font-size:12.5px;line-height:1.35;padding:12px;opacity:.85;transition:border-color .2s ease,opacity .2s ease}' +
+    '.vq button.vq-lock:hover{border-color:#E8862E;opacity:1}.vq button.vq-lock:focus-visible{outline:3px solid #E8862E;outline-offset:3px}' +
+    '.vq .vq-lock svg{width:26px;height:26px}' +
+    '[data-pack].is-picked{box-shadow:0 0 0 2px #E8862E}';
+  st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  // Khung đăng nhập, đặt trước nhóm bảng giá
   var group = plans[0].parentElement;
   var bar = document.createElement('div');
   bar.className = 'vq-bar';
-  bar.innerHTML = '<b>Quét mã QR ở mỗi gói để chuyển khoản</b>' +
-    '<p>Mã QR đã điền sẵn ngân hàng, số tiền' + (onSale() ? ' (gói Vĩnh viễn đã giảm ' + SALE.pct + '% ' + SALE.name + ')' : '') +
-    ' và nội dung chuyển khoản, giống hệt mã trong cửa sổ Tài khoản của SSspeed. Nhập Gmail bạn dùng để đăng nhập SSspeed để nội dung khớp với tài khoản của bạn.</p>' +
-    '<label>Gmail đăng nhập SSspeed <input type="email" autocomplete="email" placeholder="ten@gmail.com" id="vq-email"></label>' +
-    '<span class="vq-ok" id="vq-ok">Email chỉ dùng để tạo mã trên máy bạn, không được gửi đi đâu.</span>';
+  bar.setAttribute('aria-live', 'polite');
   group.parentElement.insertBefore(bar, group);
 
+  function b64urlJson(part) {
+    var s = part.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  // Đọc thông tin từ ID token Google. Mã QR không chứa bí mật nên chỉ cần kiểm tra trên trình duyệt:
+  // đúng ứng dụng (aud), đúng Google (iss), email đã xác minh, còn hạn.
+  function userFromCredential(jwt) {
+    try {
+      var p = b64urlJson(String(jwt).split('.')[1]);
+      if (p.aud !== CLIENT_ID) return null;
+      if (p.iss !== 'accounts.google.com' && p.iss !== 'https://accounts.google.com') return null;
+      if (!p.email || p.email_verified === false) return null;
+      if (!p.exp || p.exp * 1000 < Date.now()) return null;
+      return { email: String(p.email).toLowerCase(), name: p.name || '', picture: p.picture || '', exp: p.exp * 1000 };
+    } catch (e) { return null; }
+  }
+  function save() { try { if (user) localStorage.setItem(SKEY, JSON.stringify(user)); else localStorage.removeItem(SKEY); localStorage.removeItem(KEY); } catch (e) {} }
+  function restore() {
+    try { var u = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (u && u.email && u.exp > Date.now()) return u; } catch (e) {}
+    return null;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var gisState = CLIENT_ID ? 'loading' : 'off';   // off | loading | ready | fail
+  function drawBar() {
+    if (user) {
+      bar.innerHTML = '<div class="vq-row">' +
+        (user.picture ? '<img class="vq-ava" src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
+        '<div class="vq-who"><b>' + esc(user.name || user.email) + '</b><small>' + esc(user.email) + ' · mã tài khoản ' + tag + '</small></div>' +
+        '<button type="button" class="vq-out">Đăng xuất</button></div>' +
+        '<p>Mã QR ở mỗi gói đã điền sẵn ngân hàng, số tiền và nội dung chuyển khoản theo tài khoản này, giống hệt cửa sổ Tài khoản trong SSspeed. Bấm vào mã để phóng to.</p>';
+      bar.querySelector('.vq-out').addEventListener('click', signOut);
+      return;
+    }
+    bar.innerHTML = '<b>Đăng nhập để xem mã QR chuyển khoản</b>' +
+      '<p>Dùng đúng Gmail bạn đăng nhập trong SSspeed. Nội dung chuyển khoản sẽ gắn với tài khoản đó để tác giả kích hoạt đúng người.</p>' +
+      '<div class="vq-row"><div id="vq-gbtn"></div></div>' +
+      (gisState === 'off' ? '<p class="vq-err">Đăng nhập Google đang được thiết lập. Trong lúc chờ, nhắn Zalo 0346 413 770 để nhận thông tin chuyển khoản.</p>' : '') +
+      (gisState === 'fail' ? '<p class="vq-err">Không tải được nút đăng nhập Google. Kiểm tra kết nối hoặc trình chặn quảng cáo rồi tải lại trang.</p>' : '');
+    if (gisState === 'ready') renderGoogleButton();
+  }
+  function renderGoogleButton() {
+    var el = document.getElementById('vq-gbtn');
+    if (!el || !window.google || !google.accounts || !google.accounts.id) return;
+    google.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', logo_alignment: 'left', locale: 'vi' });
+  }
+  function onCredential(resp) {
+    var u = userFromCredential(resp && resp.credential);
+    if (!u) { drawBar(); return; }
+    setUser(u, true);
+  }
+  function setUser(u, fresh) {
+    user = u; save();
+    emailTag(u ? u.email : '', function (t) {
+      tag = t;
+      drawBar(); render();
+      if (u && fresh && picked && picked.pack !== 'FREE') {
+        var bq = picked.el.querySelector('.vq button');
+        if (bq) bq.click();
+      }
+    });
+  }
+  function signOut() {
+    try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {}
+    user = null; tag = '------'; save(); drawBar(); render();
+  }
+  function loadGis() {
+    if (!CLIENT_ID) return;
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.defer = true;
+    s.onload = function () {
+      try {
+        google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onCredential, auto_select: false, ux_mode: 'popup', context: 'signin', itp_support: true });
+        gisState = 'ready';
+      } catch (e) { gisState = 'fail'; }
+      if (!user) drawBar();
+    };
+    s.onerror = function () { gisState = 'fail'; if (!user) drawBar(); };
+    document.head.appendChild(s);
+  }
+
+  // ---------------------------------------------------------------- hộp phóng to mã QR
   var pop = document.createElement('div');
   pop.className = 'vq-pop';
   pop.setAttribute('role', 'dialog');
@@ -258,25 +358,27 @@
     else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
   }
   function open(pack, price, btn) {
+    if (!user) return;
     lastBtn = btn;
     var amt = amountOf(price, pack), info = ck(pack);
     card.innerHTML = '<h3>' + NAMES[pack] + ' · ' + vnd(amt) + '</h3>' +
       '<div class="vq-big">' + toSvg(encode(vietQr(amt, info)), 'Mã VietQR ' + NAMES[pack]) + '</div>' +
-      (tag === '------' ? '<p class="warn">Chưa nhập Gmail: nội dung CK chưa có mã tài khoản. Bạn vẫn chuyển được, nhớ gửi ảnh CK kèm Gmail cho tác giả.</p>' : '') +
       '<dl>' +
       '<dt>Ngân hàng</dt><dd>' + BANK.name + '</dd><span></span>' +
       '<dt>Số TK</dt><dd>' + BANK.account + '</dd><button class="cp" data-c="' + BANK.account + '">Chép</button>' +
       '<dt>Chủ TK</dt><dd>' + BANK.owner + '</dd><span></span>' +
       '<dt>Số tiền</dt><dd>' + vnd(amt) + '</dd><button class="cp" data-c="' + amt + '">Chép</button>' +
       '<dt>Nội dung</dt><dd>' + info + '</dd><button class="cp" data-c="' + info + '">Chép</button>' +
+      '<dt>Tài khoản</dt><dd>' + esc(user.email) + '</dd><span></span>' +
       '</dl>' +
-      '<p style="margin:0;font-size:13.5px;color:#5b6670">Chuyển khoản xong, mở SSspeed &gt; Tài khoản, chọn gói và gửi ảnh chuyển khoản để được kích hoạt. Hỗ trợ: Zalo 0346 413 770.</p>' +
+      '<p style="margin:0;font-size:13.5px;color:#5b6670">Chuyển khoản xong, mở SSspeed &gt; Tài khoản, chọn ảnh chuyển khoản và bấm Gửi yêu cầu kích hoạt. Hỗ trợ: Zalo 0346 413 770.</p>' +
       '<button class="x" type="button">Đóng</button>';
     card.querySelectorAll('.cp').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-c'), b); }); });
     pop.classList.add('on');
     card.querySelector('.x').focus();
   }
 
+  var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   function render() {
     plans.forEach(function (pl) {
       var pack = pl.getAttribute('data-pack'), price = +pl.getAttribute('data-price');
@@ -287,6 +389,17 @@
         if (anchor) pl.insertBefore(box, anchor); else pl.appendChild(box);
       }
       var amt = amountOf(price, pack);
+      if (!user) {
+        box.innerHTML = '<button type="button" class="vq-lock" aria-label="Đăng nhập để xem mã QR ' + NAMES[pack] + '">' + LOCK +
+          '<span>Đăng nhập Gmail để xem mã QR</span></button>' +
+          '<small><b>' + vnd(amt) + '</b></small>';
+        box.querySelector('button').addEventListener('click', function () {
+          bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          var g = document.getElementById('vq-gbtn');
+          if (g) { g.style.outline = '2px solid #E8862E'; g.style.borderRadius = '999px'; setTimeout(function () { g.style.outline = ''; }, 1600); }
+        });
+        return;
+      }
       box.innerHTML = '<button type="button" class="vq-code" aria-label="Phóng to mã QR ' + NAMES[pack] + '">' +
         toSvg(encode(vietQr(amt, ck(pack))), 'Mã VietQR ' + NAMES[pack]) + '</button>' +
         '<small><b>' + vnd(amt) + '</b><br><span style="white-space:nowrap">' + ck(pack) + '</span><br>Bấm vào mã để phóng to</small>';
@@ -295,20 +408,24 @@
     });
   }
 
-  var inp = document.getElementById('vq-email'), okEl = document.getElementById('vq-ok'), timer;
-  function update() {
-    emailTag(inp.value, function (t) {
-      tag = t;
-      okEl.textContent = t === '------' ? 'Email chỉ dùng để tạo mã trên máy bạn, không được gửi đi đâu.'
-        : 'Mã tài khoản của bạn: ' + t + '. Mã QR các gói đã cập nhật.';
-      render();
-    });
-    try { if (inp.value.trim()) localStorage.setItem(KEY, inp.value.trim()); else localStorage.removeItem(KEY); } catch (e) {}
-  }
-  try { inp.value = localStorage.getItem(KEY) || ''; } catch (e) {}
-  inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(update, 250); });
-  render();
-  if (inp.value) update();
+  // Gói được chọn từ SSspeed (Tài khoản > Chi tiết gói): ?goi=12T#gia -> làm nổi thẻ gói, đăng nhập xong mở mã QR gói đó
+  var picked = null;
+  (function () {
+    var m = /[?&]goi=([A-Za-z0-9]+)/.exec(location.search);
+    if (!m) return;
+    var code = m[1].toUpperCase(), el = null;
+    plans.forEach(function (pl) { if (pl.getAttribute('data-pack') === code) el = pl; });
+    if (!el && code === 'FREE') el = group.querySelector('article:not([data-pack])');
+    if (!el) return;
+    el.classList.add('is-picked');
+    picked = { pack: code, el: el };
+  })();
 
-  window.SSspeedQR = { encode: encode, vietQr: vietQr, emailTag: emailTag };
+  user = restore();
+  if (user) { setUser(user, false); } else { drawBar(); render(); }
+  loadGis();
+
+  window.SSspeedQR = { encode: encode, vietQr: vietQr, emailTag: emailTag, signOut: signOut,
+    // chỉ dùng khi thử trang: đưa ID token vào như khi Google trả về
+    _credential: function (jwt) { onCredential({ credential: jwt }); } };
 })();
