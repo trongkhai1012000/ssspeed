@@ -4,7 +4,7 @@
    Cách dùng: <article class="plan" data-pack="12T" data-price="449000">; nạp file này cuối trang. */
 (function () {
   var BANK = { bin: '970407', name: 'Techcombank', account: '100120008386', owner: 'NGUYEN TRONG KHAI' };
-  var SALE = { pct: 15, until: Date.parse('2026-12-31T23:59:59+07:00'), name: 'Giáng sinh', packs: [] };
+  var SALE = { pct: 10, until: Date.parse('2026-12-31T23:59:59+07:00'), name: 'Giáng sinh', packs: ['VV'] };
   var NAMES = { '1T': 'Gói 1 tháng', '6T': 'Gói 6 tháng', '12T': 'Gói 12 tháng', 'VV': 'Gói vĩnh viễn' };
   var KEY = 'ssspeed-qr-email';
 
@@ -252,7 +252,7 @@
     '.vq button.vq-lock:hover{border-color:#E8862E;opacity:1}.vq button.vq-lock:focus-visible{outline:3px solid #E8862E;outline-offset:3px}' +
     '.vq .vq-lock svg{width:26px;height:26px}' +
     '[data-pack].is-picked{box-shadow:0 0 0 2px #E8862E}' +
-    '.buyer{margin-top:16px;padding:20px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
+    '.buyer{margin-top:16px;margin-left:auto;max-width:520px;width:100%;padding:16px;border-radius:20px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(127,127,127,.06),transparent 60%);display:grid;gap:16px}' +
     '.buyer-steps{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}' +
     '.buyer-steps span{padding:5px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.35);opacity:.55}.buyer-steps span.on{opacity:1;background:#156B73;color:#fff;border-color:#156B73}' +
     '.buyer-title h4{margin:0;font-size:18px;letter-spacing:-.01em}.buyer-title p{margin:4px 0 0;font-size:13px;opacity:.75;line-height:1.5}' +
@@ -261,12 +261,12 @@
     '@media (max-width:620px){.bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
     '@media (max-width:380px){.bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
     '.bp{position:relative;cursor:pointer;display:block}.bp input{position:absolute;opacity:0;pointer-events:none}' +
-    '.bp-in{display:grid;gap:2px;padding:12px 12px 11px;border-radius:14px;border:1.5px solid rgba(127,127,127,.35);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;background:var(--bg)}' +
-    '.bp-in b{font-size:14px}.bp-in small{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}' +
+    '.bp-in{display:grid;gap:1px;padding:8px 9px 7px;border-radius:14px;border:1.5px solid rgba(127,127,127,.35);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;background:var(--bg)}' +
+    '.bp-in b{font-size:12.5px}.bp-in small{font-size:11px;opacity:.75;font-variant-numeric:tabular-nums}' +
     '.bp:hover .bp-in{transform:translateY(-2px)}' +
     '.bp input:checked + .bp-in{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 24px -14px var(--c2)}' +
     '.bp input:focus-visible + .bp-in{outline:3px solid #E8862E;outline-offset:2px}' +
-    '.buyer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+    '.buyer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.bf{display:grid;gap:6px;min-width:0}.bf.wide{grid-column:1/-1}' +
     '.bf-lab{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;opacity:.9}' +
     '.bf-lab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}' +
@@ -332,7 +332,7 @@
     { v: '1T', t: '1 tháng', p: '49.000 đ', c: ['#2563EB', '#06B6D4'] },
     { v: '6T', t: '6 tháng', p: '249.000 đ', c: ['#7C3AED', '#DB2777'] },
     { v: '12T', t: '12 tháng', p: '449.000 đ', c: ['#F97316', '#DC2626'] },
-    { v: 'VV', t: 'Vĩnh viễn', p: '990.000 đ', c: ['#B45309', '#1F2937'] }
+    { v: 'VV', t: 'Vĩnh viễn', p: '<s>990.000</s> 891.000 đ', c: ['#B45309', '#1F2937'] }
   ];
   function buyerFormHtml() {
     var sel = picked && picked.pack ? picked.pack : '';
@@ -538,7 +538,7 @@
       '<dt>Nội dung</dt><dd>' + info + '</dd><button class="cp" data-c="' + info + '">Chép</button>' +
       '<dt>Tài khoản</dt><dd>' + esc(user.email) + '</dd><span></span>' +
       '</dl>' +
-      '<p style="margin:0;font-size:13.5px;color:#5b6670">Chuyển khoản xong, nhắn Zalo 0346 413 770 kèm Gmail đăng nhập SSspeed để được kích hoạt.</p>' +
+      '<p style="margin:0;font-size:13.5px;color:#5b6670">Hỗ trợ kỹ thuật: Zalo 0346413770</p>' +
       '<button class="x" type="button">Đóng</button>';
     card.querySelectorAll('.cp').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-c'), b); }); });
     pop.classList.add('on');
