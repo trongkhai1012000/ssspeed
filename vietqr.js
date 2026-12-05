@@ -442,7 +442,7 @@
       }
     }
     var hd = document.getElementById('hdr-login');
-    if (hd) { var short = user ? String(user.name || '').trim().split(/\s+/).pop() : ''; hd.textContent = user ? (short || 'Tài khoản') : 'Đăng nhập'; hd.title = user ? (user.email || '') : ''; }
+    if (hd) { var full = user ? String(user.name || '').trim() : ''; hd.textContent = user ? (full || 'Tài khoản') : 'Đăng nhập'; hd.title = user ? (user.email || '') : ''; }
   }
 
   function drawBar() {
