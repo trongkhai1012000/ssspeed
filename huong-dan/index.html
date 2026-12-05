@@ -10,7 +10,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Sego
 .wrap{max-width:1100px;margin:0 auto}
 header{padding:36px 0 18px}
 .kicker{color:var(--brand);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(26px,4vw,38px);margin:6px 0 8px;line-height:1.2}
+h1{font-size:clamp(28px,4.4vw,42px);margin:6px 0 8px;line-height:1.15;font-weight:800;background:linear-gradient(90deg,var(--brand),var(--cta));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .lede{color:var(--muted);max-width:70ch;margin:0}
 .search{margin:20px 0 10px;display:flex;gap:10px;flex-wrap:wrap}
 .search input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:inherit}
@@ -19,9 +19,9 @@ h1{font-size:clamp(26px,4vw,38px);margin:6px 0 8px;line-height:1.2}
 .navs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:13px;background:var(--surface)}
 .navs a:hover{border-color:var(--brand);color:var(--brand)}
 section{margin:0 0 34px;scroll-margin-top:12px}
-.ph{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.ph h2{font-size:20px;margin:0}
-.pdot{width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 18%,transparent),transparent);border-left:6px solid var(--cta)}
+.ph h2{font-size:22px;font-weight:800;margin:0;color:var(--brand);letter-spacing:-.01em}
+.pdot{width:12px;height:12px;border-radius:50%;background:var(--cta);box-shadow:0 0 0 4px color-mix(in srgb,var(--cta) 25%,transparent)}
 .pcount{margin-left:auto;color:var(--muted);font-size:13px}
 .grp{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
 .grp h3{margin:0;font-size:14px;color:var(--brand)}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phương án 4</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.poster{position:relative;width:1080px;height:1350px;box-sizing:border-box;overflow:hidden;background:#12181b;color:#e8eef0;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,179,189,.35),transparent 70%);right:-200px;top:-160px}
+.ribbon{position:absolute;left:70px;right:70px;top:520px;height:250px;border-radius:18px;background:#1b2428;border:1px solid #2a363b;overflow:hidden}
+.ribbon .tabs{height:44px;background:#0d1316;display:flex;align-items:center;gap:6px;padding:0 18px;font-size:19px;color:#97a6ad}
+.ribbon .tabs b{color:#4fb3bd;font-weight:800;padding:6px 14px;border-radius:8px;background:rgba(79,179,189,.12)}
+.panels{display:flex;gap:10px;padding:18px}
+.pn{flex:1;background:#222e33;border-radius:12px;padding:14px 14px 10px;border-top:4px solid #4fb3bd}
+.pn h4{margin:0 0 10px;font-size:19px;font-weight:800}
+.pn .btns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.pn .btns i{display:block;height:34px;border-radius:6px;background:#2d3c42}
+.pn .btns i.hi{background:#f59e0b}
+.pn .btns i.hi2{background:#4fb3bd}
+.h{font-size:124px;font-weight:800;line-height:.98;margin:0;letter-spacing:-.02em}
+.g{color:#4fb3bd}
+.a{color:#f59e0b}
+</style>
+</helmet>
+<div class="poster">
+  <div class="glow"></div>
+  <div style="position:absolute;left:70px;top:90px;font-size:26px;font-weight:600;color:#97a6ad;letter-spacing:.12em;text-transform:uppercase">Revit 2022 – 2027</div>
+
+  <div style="position:absolute;left:70px;right:70px;top:150px">
+    <h1 class="h">Một tab.</h1>
+    <h1 class="h g">10 panel.</h1>
+    <h1 class="h a">169 nút.</h1>
+  </div>
+
+  <div class="ribbon">
+    <div class="tabs"><b>SSspeed</b><span>Thông tin</span><span>Dựng hình</span><span>Triển khai</span><span>Kiểm tra</span><span>Tiện Ích</span><span>Cộng tác</span></div>
+    <div class="panels">
+      <div class="pn"><h4>Dựng hình</h4><div class="btns"><i class="hi"></i><i></i><i></i><i class="hi2"></i></div></div>
+      <div class="pn"><h4>Triển khai</h4><div class="btns"><i></i><i class="hi2"></i><i></i><i></i></div></div>
+      <div class="pn"><h4>Tiện Ích</h4><div class="btns"><i></i><i></i><i class="hi"></i><i></i></div></div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:70px;right:70px;top:820px;font-size:38px;line-height:1.4;color:#c9d6db">Thanh công cụ gọn trên ribbon Revit: dựng hình, triển khai bản vẽ, kiểm tra model và quản lý dự án.</div>
+
+  <div style="position:absolute;left:70px;right:70px;bottom:110px;display:flex;justify-content:space-between;align-items:center">
+    <span style="display:inline-block;padding:24px 48px;border-radius:14px;background:#4fb3bd;color:#0d1316;font-size:36px;font-weight:800">Dùng thử miễn phí 30 ngày</span>
+    <span style="font-size:24px;line-height:1.5;text-align:right;color:#97a6ad">KTS. Nguyễn Trọng Khải<br>Zalo 0346 413 770</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phương án 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.poster{position:relative;width:1080px;height:1350px;box-sizing:border-box;overflow:hidden;background:#F59E0B;color:#1F2A30;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.stripe{position:absolute;left:0;right:0;height:14px;background:#1F2A30}
+.line{font-size:150px;font-weight:900;line-height:.92;letter-spacing:-.03em;margin:0}
+.chip{display:inline-block;padding:16px 30px;border-radius:14px;background:#1F2A30;color:#F59E0B;font-size:30px;font-weight:800}
+.bar{display:flex;align-items:center;gap:22px;font-size:34px;font-weight:800}
+.bar i{display:block;height:26px;background:#1F2A30;border-radius:6px}
+</style>
+</helmet>
+<div class="poster">
+  <div class="stripe" style="top:0"></div>
+  <div style="position:absolute;left:70px;right:70px;top:90px">
+    <span class="chip">SSspeed · Revit 2022–2027</span>
+  </div>
+
+  <div style="position:absolute;left:70px;right:70px;top:200px">
+    <h1 class="line">Revit</h1>
+    <h1 class="line" style="color:#156B73">nhanh</h1>
+    <h1 class="line">hơn mỗi</h1>
+    <h1 class="line" style="font-size:260px;color:#fff;-webkit-text-stroke:0">ngày.</h1>
+  </div>
+
+  <div style="position:absolute;left:70px;right:70px;top:880px;display:grid;gap:26px">
+    <div class="bar"><span style="width:250px">Dựng hình</span><i style="width:520px"></i></div>
+    <div class="bar"><span style="width:250px">Triển khai</span><i style="width:460px"></i></div>
+    <div class="bar"><span style="width:250px">Kiểm tra</span><i style="width:380px"></i></div>
+  </div>
+
+  <div style="position:absolute;left:70px;right:70px;bottom:130px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div style="font-size:40px;font-weight:800;line-height:1.25">Dùng thử miễn phí<br>30 ngày</div>
+    <div style="font-size:26px;font-weight:600;text-align:right;line-height:1.5">KTS. Nguyễn Trọng Khải<br>Zalo 0346 413 770</div>
+  </div>
+  <div class="stripe" style="bottom:0"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
