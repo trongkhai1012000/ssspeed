@@ -443,7 +443,7 @@
       }
     }
     var hd = document.getElementById('hdr-login');
-    if (hd) hd.textContent = user ? (user.name || 'Tài khoản') : 'Đăng nhập';
+    if (hd) { var short = user ? String(user.name || '').trim().split(/\s+/).pop() : ''; hd.textContent = user ? (short || 'Tài khoản') : 'Đăng nhập'; hd.title = user ? (user.email || '') : ''; }
   }
 
   function drawBar() {

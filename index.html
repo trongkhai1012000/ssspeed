@@ -628,7 +628,8 @@ h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(9
 .kh-who .kh-gia{margin-left:auto}
 .kh-who .vq-ava{width:44px;height:44px}
 .kh-out{font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
-#hdr-login{white-space:nowrap}
+#hdr-login{white-space:nowrap;max-width:168px;overflow:hidden;text-overflow:ellipsis;flex:none}
+.nav-top,header.nav > .wrap{flex-wrap:nowrap}
 </style>
 
 <section id="kich-hoat" aria-labelledby="kh" style="background:var(--surface);border-block:1px solid var(--line)">
@@ -660,7 +661,7 @@ h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(9
 #gia .pr-card{border:2px solid color-mix(in srgb,var(--c2) 85%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 25%,transparent),0 18px 40px -26px color-mix(in srgb,var(--c2) 60%,transparent)}
 #gia .pr-card:hover{border-color:var(--c2);box-shadow:0 0 0 1px var(--c2),0 26px 50px -22px color-mix(in srgb,var(--c2) 80%,transparent)}
 #gia .pr-card.tone-12{border:2px solid var(--c2)}
-#gia .pr-band{position:relative;padding:20px 20px 74px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));overflow:hidden}
+#gia .pr-band{position:relative;border-radius:20px 20px 0 0;padding:20px 20px 74px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));overflow:hidden}
 #gia .pr-band::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
 #gia .pr-name{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
 #gia .pr-price{margin-top:10px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -683,6 +684,10 @@ h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(9
 #gia .pr-card.tone-12:hover{box-shadow:0 30px 70px -28px rgba(249,115,22,.85)}
 #gia .pr-body{justify-content:flex-start}
 #gia .pr-band{padding-top:46px}
+#gia .pr-perks{min-height:112px}
+#gia .pr-save{min-height:76px;margin:0}
+#gia .pr-save.pr-empty{visibility:hidden}
+#gia .pr-body .vq{align-self:stretch;justify-content:flex-start}
 #gia .pr-body .btn{margin-top:auto;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 #gia .pr-card[data-pack="VV"] .btn{background:linear-gradient(135deg,#FBBF24,#D97706);border:0;color:#1a1204;font-weight:800;box-shadow:0 14px 30px -12px rgba(217,119,6,.85)}
 #gia .pr-card[data-pack="VV"] .btn:hover{transform:translateY(-2px)}
@@ -718,6 +723,8 @@ h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(9
         <div class="pr-body">
           <ul class="pr-perks"><li>Đủ tính năng trong 30 ngày</li><li>Tự động cho lần đăng nhập đầu</li><li>1 máy</li></ul>
           
+          <p class="pr-save pr-empty" aria-hidden="true"></p>
+          
           <a class="btn btn-line" href="#kich-hoat">Bắt đầu</a>
         </div>
       </article>
@@ -731,6 +738,8 @@ h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(9
         <div class="pr-body">
           <ul class="pr-perks"><li>Đủ tính năng, không giới hạn lệnh</li><li>Dùng trên 1 máy</li><li>Hỗ trợ qua Zalo</li></ul>
           
+          <p class="pr-save pr-empty" aria-hidden="true"></p>
+          
           <a class="btn btn-line" href="#kich-hoat">Chọn gói</a>
         </div>
       </article>
@@ -743,6 +752,8 @@ h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(9
         </div>
         <div class="pr-body">
           <ul class="pr-perks"><li>Đủ cho một dự án đến khi bàn giao</li><li>Dùng trên 1 máy</li><li>Hỗ trợ qua Zalo</li></ul>
+          
+          <p class="pr-save pr-empty" aria-hidden="true"></p>
           
           <a class="btn btn-line" href="#kich-hoat">Chọn gói</a>
         </div>
@@ -769,6 +780,8 @@ h2::after{width:120px;height:8px;border-radius:99px;background:linear-gradient(9
         </div>
         <div class="pr-body">
           <ul class="pr-perks"><li>Không giới hạn thời gian</li><li>Không phải gia hạn</li><li>Dùng trên 1 máy</li></ul>
+          
+          <p class="pr-save pr-empty" aria-hidden="true"></p>
           
           <a class="btn btn-line" href="#kich-hoat">Chọn vĩnh viễn</a>
         </div>
